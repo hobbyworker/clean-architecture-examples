@@ -1,0 +1,33 @@
+name: server-python-fastapi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server-python-fastapi/**
+      - spec/**
+      - .github/workflows/server-python-fastapi.yml
+  pull_request:
+    paths:
+      - server-python-fastapi/**
+      - spec/**
+      - .github/workflows/server-python-fastapi.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server-python-fastapi
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+        with:
+          version: 2026.10.11
+          cache_key_prefix: mise-v1-server-python-fastapi
+          working_directory: server-python-fastapi
+      - run: mise run ci

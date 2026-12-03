@@ -1,0 +1,79 @@
+# What the inner layers (the domain, the presentation and the value-only projects they share) may not call: everything
+# that reaches outside the process, and everything that reads the world without being handed it. The build fails on any
+# of it (RS0030, a warning, and warnings are errors). The canonical copy lives in ArchitectureGuide/rules/windows.
+#
+# Files, folders, drives.
+T:System.IO.File;The inner layers touch no file — a port in the data layer does
+T:System.IO.Directory;The inner layers touch no folder — a port in the data layer does
+T:System.IO.FileInfo;The inner layers touch no file — a port in the data layer does
+T:System.IO.DirectoryInfo;The inner layers touch no folder — a port in the data layer does
+T:System.IO.FileStream;The inner layers touch no file — a port in the data layer does
+T:System.IO.DriveInfo;The inner layers touch no drive — a port in the data layer does
+T:System.IO.FileSystemWatcher;The inner layers watch no file — a port in the data layer does
+M:System.IO.Path.GetTempPath;The inner layers know no folder of the computer — a port in the data layer does
+M:System.IO.Path.GetTempFileName;The inner layers touch no file — a port in the data layer does
+M:System.IO.Path.GetFullPath(System.String);The inner layers know no current folder — a port in the data layer does
+T:System.IO.Pipes.NamedPipeClientStream;The inner layers open no pipe — a port in the data layer does
+T:System.IO.Pipes.NamedPipeServerStream;The inner layers open no pipe — a port in the data layer does
+# Programs, the system, the network.
+T:System.Diagnostics.Process;The inner layers start no program — a port in the data layer does
+T:System.Diagnostics.FileVersionInfo;The inner layers read no file's version — a port in the data layer does
+T:Microsoft.Win32.Registry;The inner layers touch no registry — a port in the data layer does
+T:Microsoft.Win32.RegistryKey;The inner layers touch no registry — a port in the data layer does
+T:System.Runtime.InteropServices.DllImportAttribute;The inner layers call no system function — a port in the data layer does
+T:System.Runtime.InteropServices.LibraryImportAttribute;The inner layers call no system function — a port in the data layer does
+T:System.Runtime.InteropServices.Marshal;The inner layers call no system function — a port in the data layer does
+T:System.Threading.SynchronizationContext;The inner layers know no thread of the app — the data layer or the windows do
+T:System.Reflection.Assembly;What the app is comes from the composition root
+N:System.Net;The inner layers reach no network — a port in the data layer does
+T:System.Environment;The inner layers read no environment — the composition root passes what they need
+T:System.Console;The inner layers write nowhere — a port in the data layer does
+# Storage and wire formats — a codec in the data layer.
+N:System.Text.Json;A storage or wire format is a codec's, in the data layer
+N:System.Xml;A storage or wire format is a codec's, in the data layer
+# What they would read of the world without being given it — the time, time passing, chance, the user's language and
+# time zone. The composition root passes a clock, a scheduler, a random source, a culture's text rules and a time zone.
+P:System.DateTime.Now;The inner layers read no clock — the composition root passes one
+P:System.DateTime.UtcNow;The inner layers read no clock — the composition root passes one
+P:System.DateTime.Today;The inner layers read no clock — the composition root passes one
+P:System.DateTimeOffset.Now;The inner layers read no clock — the composition root passes one
+P:System.DateTimeOffset.UtcNow;The inner layers read no clock — the composition root passes one
+P:System.TimeProvider.System;The inner layers read no clock — the composition root passes one
+T:System.Diagnostics.Stopwatch;The inner layers read no clock — the composition root passes one
+T:System.Threading.Timer;Time passing comes through a port, or a wait the composition root passes
+T:System.Timers.Timer;Time passing comes through a port, or a wait the composition root passes
+T:System.Threading.PeriodicTimer;Time passing comes through a port, or a wait the composition root passes
+M:System.Threading.Tasks.Task.Delay(System.Int32);Time passing comes through a port, or a wait the composition root passes
+M:System.Threading.Tasks.Task.Delay(System.Int32,System.Threading.CancellationToken);Time passing comes through a port, or a wait the composition root passes
+M:System.Threading.Tasks.Task.Delay(System.TimeSpan);Time passing comes through a port, or a wait the composition root passes
+M:System.Threading.Tasks.Task.Delay(System.TimeSpan,System.Threading.CancellationToken);Time passing comes through a port, or a wait the composition root passes
+T:System.Security.Cryptography.RandomNumberGenerator;The inner layers make no random numbers of their own — the composition root passes a source
+P:System.Random.Shared;The inner layers make no random numbers of their own — the composition root passes a source
+M:System.Random.#ctor;The inner layers make no random numbers of their own — the composition root passes a source
+M:System.Random.#ctor(System.Int32);The inner layers make no random numbers of their own — the composition root passes a source
+M:System.Guid.NewGuid;The inner layers make no identity of their own — the composition root passes an id source
+M:System.Guid.CreateVersion7;The inner layers make no identity of their own — the composition root passes an id source
+M:System.Guid.CreateVersion7(System.DateTimeOffset);The inner layers make no identity of their own — the composition root passes an id source
+P:System.TimeZoneInfo.Local;The inner layers read no time zone — the composition root passes one
+P:System.Globalization.CultureInfo.CurrentCulture;The inner layers read no language — the composition root passes the text rules
+P:System.Globalization.CultureInfo.CurrentUICulture;The inner layers read no language — the composition root passes what they need
+P:System.Globalization.CultureInfo.DefaultThreadCurrentCulture;The inner layers read no language — the composition root passes the text rules
+P:System.Globalization.CultureInfo.DefaultThreadCurrentUICulture;The inner layers read no language — the composition root passes what they need
+P:System.StringComparer.CurrentCulture;The inner layers read no language — compare with the text rules they were given
+P:System.StringComparer.CurrentCultureIgnoreCase;The inner layers read no language — compare with the text rules they were given
+F:System.StringComparison.CurrentCulture;The inner layers read no language — compare with the text rules they were given
+F:System.StringComparison.CurrentCultureIgnoreCase;The inner layers read no language — compare with the text rules they were given
+M:System.String.Compare(System.String,System.String);Compares in the current language — the text rules given, or an ordinal comparison
+M:System.String.Compare(System.String,System.String,System.Boolean);Compares in the current language — the text rules given, or an ordinal comparison
+M:System.String.CompareTo(System.String);Compares in the current language — the text rules given, or an ordinal comparison
+M:System.String.CompareTo(System.Object);Compares in the current language — the text rules given, or an ordinal comparison
+M:System.String.StartsWith(System.String);Compares in the current language — say StringComparison.Ordinal
+M:System.String.EndsWith(System.String);Compares in the current language — say StringComparison.Ordinal
+M:System.String.IndexOf(System.String);Compares in the current language — say StringComparison.Ordinal
+M:System.String.ToLower;Lowers case in the current language — ToLowerInvariant
+M:System.String.ToUpper;Raises case in the current language — ToUpperInvariant
+M:System.Char.ToLower(System.Char);Lowers case in the current language — ToLowerInvariant
+M:System.Char.ToUpper(System.Char);Raises case in the current language — ToUpperInvariant
+# What the system said about a failure. A failure crosses a port as a value of the domain's; the system's sentence rides
+# on it as text nobody inside reads.
+P:System.Exception.Message;The inner layers read no sentence of the system's — a failure is a value, and what the system said is text it carries

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The screen state: what the window shows and what the user can do, in plain values (MVVM, with the MVVM Toolkit).
+       It calls the use cases, never a port. No UI framework, so it builds and is tested without Windows. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TodoApp.Domain/TodoApp.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- What this layer may not use, beyond what its references already keep out: a use fails the build. The inner
+         layers' list is the architecture guide's, copied as it is; this layer's own adds the ports (BannedSymbols.Local.txt). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="../BannedSymbols.Inner.txt" />
+    <AdditionalFiles Include="BannedSymbols.Local.txt" />
+  </ItemGroup>
+</Project>

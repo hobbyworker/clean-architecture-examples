@@ -1,0 +1,33 @@
+name: server-ts-express
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - server-ts-express/**
+      - spec/**
+      - .github/workflows/server-ts-express.yml
+  pull_request:
+    paths:
+      - server-ts-express/**
+      - spec/**
+      - .github/workflows/server-ts-express.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server-ts-express
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+        with:
+          version: 2026.10.11
+          cache_key_prefix: mise-v1-server-ts-express
+          working_directory: server-ts-express
+      - run: mise run ci

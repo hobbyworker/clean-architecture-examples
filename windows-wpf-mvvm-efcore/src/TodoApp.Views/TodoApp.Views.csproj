@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The windows (WPF) and their words. It references the presentation only, with transitive references off, so the
+       domain and the data layer are out of its reach: a window that names one of their types doesn't compile.
+       Builds on Windows only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TodoApp.Presentation/TodoApp.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- What this layer may not use, beyond what its references already keep out: a use fails the build. The list is the
+         architecture guide's, copied as it is (BannedSymbols.Views.txt). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="../BannedSymbols.Views.txt" />
+  </ItemGroup>
+</Project>

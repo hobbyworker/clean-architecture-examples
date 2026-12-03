@@ -1,0 +1,50 @@
+name: macos-swiftui-mv-coredata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - macos-swiftui-mv-coredata/**
+      - server-python-fastapi/**
+      - .github/workflows/macos-swiftui-mv-coredata.yml
+  pull_request:
+    paths:
+      - macos-swiftui-mv-coredata/**
+      - server-python-fastapi/**
+      - .github/workflows/macos-swiftui-mv-coredata.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Package tests
+        working-directory: macos-swiftui-mv-coredata/Packages/TodoKit
+        # The check makes a module that imports a layer it does not depend on fail to build.
+        run: swift test --explicit-target-dependency-import-check error
+
+      - name: Build the app
+        working-directory: macos-swiftui-mv-coredata
+        run: >
+          xcodebuild -project TodoApp.xcodeproj -scheme TodoApp
+          -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/dd" build
+
+      # The live test needs a real server: the FastAPI one, on an empty database.
+      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+        with:
+          version: 2026.10.11
+          cache_key_prefix: mise-v1-server-python-fastapi-macos
+          working_directory: server-python-fastapi
+
+      - name: Against a real server
+        working-directory: server-python-fastapi
+        run: |
+          TODO_DB="$RUNNER_TEMP/todo.db" PORT=8765 mise exec -- uv run todo-server > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 1 50); do curl -fs http://127.0.0.1:8765/health > /dev/null && break; sleep 0.2; done
+          cd ../macos-swiftui-mv-coredata/Packages/TodoKit
+          TODO_SERVER_URL=http://127.0.0.1:8765 swift test --filter LiveServerTests

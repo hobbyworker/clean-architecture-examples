@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The window (WinUI 3) and its words. It references the presentation only, with transitive references off, so the
+       domain and the data layer are out of its reach: a window that names one of their types doesn't compile.
+       Builds on Windows only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <!-- C#/WinRT's generated marshalling code is unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TodoApp.Presentation/TodoApp.Presentation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- What this layer may not use, beyond what its references already keep out: a use fails the build. The list is the
+         architecture guide's, copied as it is (BannedSymbols.Views.txt). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="../BannedSymbols.Views.txt" />
+  </ItemGroup>
+</Project>

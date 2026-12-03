@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words the screen shows. They live with the screen: the view model only says what happened. -->
+<resources>
+    <string name="app_name">To-dos</string>
+    <string name="title">To-dos</string>
+    <string name="new_todo">New to-do</string>
+    <string name="add">Add</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="mark_not_done">Mark as not done</string>
+    <string name="offline">Not synced: the server cannot be reached. Changes stay on this device until it can.</string>
+    <string name="problem_invalid_title">Write a title of 1 to 200 characters.</string>
+    <string name="problem_not_found">This to-do no longer exists.</string>
+    <string name="problem_failed">Something went wrong. Try again.</string>
+</resources>

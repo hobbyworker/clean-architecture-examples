@@ -1,0 +1,68 @@
+name: windows-winui-mvvm-sqlite
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - windows-winui-mvvm-sqlite/**
+      - server-python-fastapi/**
+      - .github/workflows/windows-winui-mvvm-sqlite.yml
+  pull_request:
+    paths:
+      - windows-winui-mvvm-sqlite/**
+      - server-python-fastapi/**
+      - .github/workflows/windows-winui-mvvm-sqlite.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      # One project at a time: a solution-wide test would also build the WinUI projects, which need a platform.
+      - name: Layer tests
+        working-directory: windows-winui-mvvm-sqlite
+        run: |
+          foreach ($project in Get-ChildItem tests\*\*.Tests.csproj) {
+            dotnet test --project $project.FullName
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+
+      - name: Build the app
+        working-directory: windows-winui-mvvm-sqlite
+        run: dotnet build src/TodoApp/TodoApp.csproj -c Release -p:Platform=x64
+
+      # The live test needs a real server: the FastAPI one, on an empty database.
+      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+        with:
+          version: 2026.10.11
+          cache_key_prefix: mise-v1-server-python-fastapi-windows
+          working_directory: server-python-fastapi
+
+      # In the sample's folder, where dotnet test finds global.json and its test runner.
+      - name: Against a real server
+        working-directory: windows-winui-mvvm-sqlite
+        run: |
+          $env:TODO_DB = Join-Path $env:RUNNER_TEMP todo.db
+          $env:PORT = "8765"
+          Start-Process mise -ArgumentList 'exec', '--', 'uv', 'run', 'todo-server' -WorkingDirectory ../server-python-fastapi `
+            -NoNewWindow -RedirectStandardOutput (Join-Path $env:RUNNER_TEMP server.log) `
+            -RedirectStandardError (Join-Path $env:RUNNER_TEMP server.err)
+          # The first start makes the server's environment, so give it time.
+          for ($i = 0; $i -lt 120; $i++) {
+            try { Invoke-RestMethod http://127.0.0.1:8765/health | Out-Null; break } catch { Start-Sleep -Milliseconds 500 }
+          }
+          $env:TODO_SERVER_URL = "http://127.0.0.1:8765"
+          dotnet test --project tests/TodoApp.Data.Tests --filter-class TodoApp.Data.Tests.LiveServerTests
+          if ($LASTEXITCODE) { Get-Content (Join-Path $env:RUNNER_TEMP server.err) -ErrorAction SilentlyContinue; exit $LASTEXITCODE }

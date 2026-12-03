@@ -1,0 +1,42 @@
+-- The device database, in SQL. SQLDelight checks every statement when the module compiles and generates a Kotlin
+-- class for each table (TodoEntity, SyncState) and a typed function for each labelled query (TodoQueries).
+-- None of them leaves the data layer: TodoMapper turns rows into domain to-dos.
+
+-- A to-do as a row. The time is stored as milliseconds since 1970 (UTC), the precision the API uses.
+CREATE TABLE todoEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    isDone INTEGER AS kotlin.Boolean NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    deleted INTEGER AS kotlin.Boolean NOT NULL,
+    -- Changed on this device and not yet accepted by the server.
+    pending INTEGER AS kotlin.Boolean NOT NULL
+);
+
+-- One row: the latest revision this device has brought in from the server.
+CREATE TABLE syncState (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 0),
+    cursor INTEGER NOT NULL
+);
+
+visible:
+SELECT * FROM todoEntity WHERE deleted = 0 ORDER BY updatedAt DESC;
+
+find:
+SELECT * FROM todoEntity WHERE id = ?;
+
+save:
+INSERT OR REPLACE INTO todoEntity VALUES ?;
+
+pending:
+SELECT * FROM todoEntity WHERE pending = 1;
+
+-- A to-do changed again while it was being sent has a later updatedAt, so it keeps its mark.
+clearPending:
+UPDATE todoEntity SET pending = 0 WHERE id = :id AND updatedAt = :updatedAt;
+
+cursor:
+SELECT cursor FROM syncState WHERE id = 0;
+
+setCursor:
+INSERT OR REPLACE INTO syncState (id, cursor) VALUES (0, ?);

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="TodoApp.Views.TodoListWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TodoApp.Views"
+    xmlns:presentation="using:TodoApp.Presentation">
+  <Window.SystemBackdrop>
+    <MicaBackdrop />
+  </Window.SystemBackdrop>
+
+  <Grid x:Name="Root" Padding="24,16" RowSpacing="12" Loaded="OnLoaded">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- The title, a sync in progress, and the sync button: a desktop's stand-in for pulling the list down -->
+    <Grid ColumnSpacing="12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="{x:Bind local:Names.Title}" Style="{StaticResource TitleTextBlockStyle}"
+                 AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center" />
+      <ProgressRing Grid.Column="1" Width="20" Height="20" IsActive="{x:Bind ViewModel.IsSyncing, Mode=OneWay}" />
+      <Button Grid.Column="2" Content="{x:Bind local:Names.Sync}" Command="{x:Bind ViewModel.SyncCommand}" />
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnSpacing="8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBox Text="{x:Bind ViewModel.NewTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+               PlaceholderText="{x:Bind local:Names.NewTodo}" AutomationProperties.Name="{x:Bind local:Names.NewTodo}"
+               KeyDown="OnNewTitleKeyDown" />
+      <Button Grid.Column="1" Content="{x:Bind local:Names.Add}" Style="{StaticResource AccentButtonStyle}"
+              Command="{x:Bind ViewModel.AddCommand}" />
+    </Grid>
+
+    <ListView Grid.Row="2" ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}" SelectionMode="None"
+              ContainerContentChanging="OnRowContainerChanging">
+      <ListView.ItemContainerStyle>
+        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+          <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+      </ListView.ItemContainerStyle>
+      <ListView.ItemTemplate>
+        <DataTemplate x:DataType="presentation:TodoRow">
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button Click="OnToggleDone" Background="Transparent" BorderThickness="0"
+                    AutomationProperties.Name="{x:Bind local:Names.DoneButton(IsDone)}">
+              <FontIcon Glyph="{x:Bind local:TodoListWindow.DoneGlyph(IsDone)}" />
+            </Button>
+            <TextBlock Grid.Column="1" Text="{x:Bind Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       TextDecorations="{x:Bind local:TodoListWindow.TitleDecorations(IsDone)}"
+                       Opacity="{x:Bind local:TodoListWindow.TitleOpacity(IsDone)}" />
+            <Button Grid.Column="2" Content="{x:Bind local:Names.Rename}" Click="OnRename" />
+            <Button Grid.Column="3" Content="{x:Bind local:Names.Delete}" Click="OnDelete" />
+          </Grid>
+        </DataTemplate>
+      </ListView.ItemTemplate>
+    </ListView>
+
+    <!-- A sync that cannot reach the server is a state, said quietly under the list, not a dialog -->
+    <TextBlock Grid.Row="3" Text="{x:Bind local:Names.Offline}" TextWrapping="Wrap"
+               Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+               Visibility="{x:Bind ViewModel.IsOffline, Mode=OneWay}" />
+  </Grid>
+</Window>

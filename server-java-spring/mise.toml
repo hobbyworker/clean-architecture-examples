@@ -1,0 +1,38 @@
+[tools]
+java = "temurin-25"
+# For the shared API tests in spec/api-tests, which are Python.
+python = "3.15"
+uv = "0.13"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[tasks.serve]
+description = "Run the server on http://127.0.0.1:8000 (database: todo.db here, or TODO_DB; port: PORT)"
+run = "./gradlew --quiet bootRun"
+
+[tasks.test]
+description = "Run the tests: the title rule and the server scenarios S1–S11"
+run = "./gradlew test"
+
+[tasks.layers]
+description = "Check the dependency rule between the layers (ArchUnit)"
+run = "./gradlew layers"
+
+[tasks.api-test]
+description = "Start the server on an empty database and run the shared API tests (spec/api-tests) against it"
+shell = "bash -c"
+run = """
+set -euo pipefail
+./gradlew --quiet bootJar
+dir=$(mktemp -d)
+TODO_DB="$dir/todo.db" PORT=8767 java -jar build/libs/todo-server.jar >"$dir/server.log" 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true; rm -rf "$dir"' EXIT
+for _ in $(seq 1 150); do curl -fs http://127.0.0.1:8767/health >/dev/null && break; sleep 0.2; done
+API_BASE_URL=http://127.0.0.1:8767 uv run --project ../spec/api-tests pytest -q ../spec/api-tests
+"""
+
+[tasks.ci]
+description = "Run the CI checks"
+run = [{ task = "test" }, { task = "layers" }, { task = "api-test" }]

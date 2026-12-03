@@ -1,0 +1,47 @@
+[tools]
+node = "26"
+# For the shared API tests in spec/api-tests, which are Python.
+python = "3.15"
+uv = "0.13"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[tasks.install]
+description = "Install the npm packages (again only when package.json or package-lock.json changes)"
+run = "npm ci --no-audit --no-fund"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks.serve]
+description = "Run the server on http://127.0.0.1:8000 (database: todo.db here, or TODO_DB; port: PORT)"
+depends = ["install"]
+run = "node src/container.ts"
+
+[tasks.test]
+description = "Check the types, then run the tests: the title rule and the server scenarios S1–S11"
+depends = ["install"]
+run = ["npx tsc", "node --test 'test/**/*.test.ts'"]
+
+[tasks.layers]
+description = "Check the dependency rule between the layers (dependency-cruiser)"
+depends = ["install"]
+run = "npx depcruise src"
+
+[tasks.api-test]
+description = "Start the server on an empty database and run the shared API tests (spec/api-tests) against it"
+depends = ["install"]
+shell = "bash -c"
+run = """
+set -euo pipefail
+dir=$(mktemp -d)
+TODO_DB="$dir/todo.db" PORT=8766 node src/container.ts >"$dir/server.log" 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true; rm -rf "$dir"' EXIT
+for _ in $(seq 1 50); do curl -fs http://127.0.0.1:8766/health >/dev/null && break; sleep 0.2; done
+API_BASE_URL=http://127.0.0.1:8766 uv run --project ../spec/api-tests pytest -q ../spec/api-tests
+"""
+
+[tasks.ci]
+description = "Run the CI checks"
+run = [{ task = "test" }, { task = "layers" }, { task = "api-test" }]

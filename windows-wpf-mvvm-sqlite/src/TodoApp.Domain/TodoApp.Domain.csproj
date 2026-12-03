@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The rules: the to-do, its title rule and errors, the repository contract (the port) and the use cases. The base
+       class library only; the data layer implements the port. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- What this layer may not use, beyond what its references already keep out: a use fails the build. The list is
+         the architecture guide's, copied as it is (BannedSymbols.Inner.txt). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="../BannedSymbols.Inner.txt" />
+  </ItemGroup>
+</Project>

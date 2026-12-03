@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test doubles shared by the test projects: a repository and a server in memory, and a clock the tests set. Only the
+       test projects reference it, so the app can never use one. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TodoApp.Domain/TodoApp.Domain.csproj" />
+    <ProjectReference Include="../../src/TodoApp.Data/TodoApp.Data.csproj" />
+  </ItemGroup>
+</Project>

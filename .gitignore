@@ -1,0 +1,2 @@
+# For the whole repository. Each sample keeps its own build outputs in its own .gitignore.
+.DS_Store

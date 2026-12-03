@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The app: WinUI's app (App.xaml) and the composition root (CompositionRoot.cs), the one file that knows Domain,
+       Data, Presentation and the window, and puts them together. An unpackaged app that carries the Windows App SDK
+       itself, so it runs from its build folder with no package identity or signing. Builds on Windows only. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>TodoApp</RootNamespace>
+    <AssemblyName>TodoWinUISQLite</AssemblyName>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- The Windows App SDK's resource tooling, which puts the window's compiled XAML in the app's resources. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- C#/WinRT's generated marshalling code is unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TodoApp.Domain/TodoApp.Domain.csproj" />
+    <ProjectReference Include="../TodoApp.Data/TodoApp.Data.csproj" />
+    <ProjectReference Include="../TodoApp.Presentation/TodoApp.Presentation.csproj" />
+    <ProjectReference Include="../TodoApp.Views/TodoApp.Views.csproj" />
+  </ItemGroup>
+</Project>

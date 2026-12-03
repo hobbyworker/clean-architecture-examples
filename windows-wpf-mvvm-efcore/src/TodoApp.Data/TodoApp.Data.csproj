@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The domain's port over the device database (EF Core on SQLite) and the server (HttpClient, System.Text.Json): the
+       repository, the two data sources and the mapper. Their own types, the database model and the API models, stay
+       inside; only the domain's values leave. Neither EF Core nor HttpClient needs Windows, so neither does this. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TodoApp.Domain/TodoApp.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TodoApp.Data.Tests" />
+  </ItemGroup>
+</Project>

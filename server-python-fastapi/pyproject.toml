@@ -1,0 +1,44 @@
+[project]
+name = "todo-server"
+version = "0.1.0"
+description = "The to-do sync server of clean-architecture-examples, on FastAPI and SQLite"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.120,<1",
+    "uvicorn>=0.38,<1",
+]
+
+[project.scripts]
+todo-server = "todo_server.container:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "import-linter>=2.5",
+    "httpx2>=2.17.0",
+]
+
+# The dependency rule, checked by `lint-imports` (mise run ci). The composition root may import everything;
+# the web and data layers may import the domain but not each other; the domain imports no framework.
+[tool.importlinter]
+root_packages = ["todo_server"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers: container > web | data > domain"
+type = "layers"
+layers = [
+    "todo_server.container",
+    "todo_server.web | todo_server.data",
+    "todo_server.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "The domain imports no web, database or server framework"
+type = "forbidden"
+source_modules = ["todo_server.domain"]
+forbidden_modules = ["fastapi", "starlette", "pydantic", "uvicorn", "sqlite3"]

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TodoApp.Domain/TodoApp.Domain.csproj" />
+    <Project Path="src/TodoApp.Data/TodoApp.Data.csproj" />
+    <Project Path="src/TodoApp.Presentation/TodoApp.Presentation.csproj" />
+    <Project Path="src/TodoApp.Views/TodoApp.Views.csproj" />
+    <Project Path="src/TodoApp/TodoApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TodoApp.Fakes/TodoApp.Fakes.csproj" />
+    <Project Path="tests/TodoApp.Domain.Tests/TodoApp.Domain.Tests.csproj" />
+    <Project Path="tests/TodoApp.Data.Tests/TodoApp.Data.Tests.csproj" />
+    <Project Path="tests/TodoApp.Presentation.Tests/TodoApp.Presentation.Tests.csproj" />
+  </Folder>
+</Solution>

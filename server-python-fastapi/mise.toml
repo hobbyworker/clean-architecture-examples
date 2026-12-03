@@ -1,0 +1,38 @@
+[tools]
+python = "3.15"
+uv = "0.13"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[tasks.serve]
+description = "Run the server on http://127.0.0.1:8000 (database: todo.db here, or TODO_DB; port: PORT)"
+run = "uv run todo-server"
+
+[tasks.test]
+description = "Run the tests: the title rule and the server scenarios S1–S11"
+run = "uv run pytest -q"
+
+[tasks.layers]
+description = "Check the dependency rule between the layers (import-linter)"
+run = "uv run lint-imports"
+
+[tasks.api-test]
+description = "Start the server on an empty database and run the shared API tests (spec/api-tests) against it"
+shell = "bash -c"
+run = """
+set -euo pipefail
+dir=$(mktemp -d)
+TODO_DB="$dir/todo.db" PORT=8765 uv run todo-server >"$dir/server.log" 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true; rm -rf "$dir"' EXIT
+for _ in $(seq 1 50); do curl -fs http://127.0.0.1:8765/health >/dev/null && break; sleep 0.2; done
+API_BASE_URL=http://127.0.0.1:8765 uv run --project ../spec/api-tests pytest -q ../spec/api-tests
+"""
+
+[tasks.ci]
+description = "Run the CI checks"
+run = [{ task = "test" }, { task = "layers" }, { task = "api-test" }]

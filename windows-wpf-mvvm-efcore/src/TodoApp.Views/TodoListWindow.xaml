@@ -1,0 +1,114 @@
+<Window
+    x:Class="TodoApp.Views.TodoListWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TodoApp.Views"
+    xmlns:presentation="clr-namespace:TodoApp.Presentation;assembly=TodoApp.Presentation"
+    Title="{x:Static local:Names.Title}" Width="480" Height="640" WindowStartupLocation="CenterScreen"
+    Loaded="OnLoaded" Activated="OnActivated" Closed="OnClosed">
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+  </Window.Resources>
+
+  <Grid Margin="24,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- The title, a sync in progress, and the sync button: a desktop's stand-in for pulling the list down -->
+    <DockPanel Margin="0,0,0,12">
+      <Button DockPanel.Dock="Right" Content="{x:Static local:Names.Sync}" Command="{Binding SyncCommand}"
+              Padding="12,4" VerticalAlignment="Center" />
+      <ProgressBar DockPanel.Dock="Right" Width="48" Height="4" Margin="0,0,12,0" IsIndeterminate="True"
+                   Visibility="{Binding IsSyncing, Converter={StaticResource VisibleWhenTrue}}" />
+      <TextBlock Text="{x:Static local:Names.Title}" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <Grid Grid.Row="1" Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBox x:Name="NewTitle" Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}" Padding="4"
+               VerticalContentAlignment="Center" AutomationProperties.Name="{x:Static local:Names.NewTodo}">
+        <TextBox.InputBindings>
+          <KeyBinding Key="Enter" Command="{Binding AddCommand}" />
+        </TextBox.InputBindings>
+      </TextBox>
+      <!-- WPF's text box has no placeholder of its own: a hint over the empty box -->
+      <TextBlock Text="{x:Static local:Names.NewTodo}" Margin="8,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                 Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}">
+        <TextBlock.Style>
+          <Style TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Text, ElementName=NewTitle}" Value="">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </TextBlock.Style>
+      </TextBlock>
+      <Button Grid.Column="1" Content="{x:Static local:Names.Add}" Command="{Binding AddCommand}" Margin="8,0,0,0"
+              Padding="16,4" />
+    </Grid>
+
+    <ListBox Grid.Row="2" ItemsSource="{Binding Rows}" BorderThickness="0" HorizontalContentAlignment="Stretch"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemContainerStyle>
+        <!-- Rows are not selected; each reads as its title to a screen reader -->
+        <Style TargetType="ListBoxItem">
+          <Setter Property="Focusable" Value="False" />
+          <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <ContentPresenter Margin="0,2" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="{x:Type presentation:TodoRow}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <!-- A circle that fills when the to-do is done -->
+            <Button x:Name="Done" Content="&#xEA3A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"
+                    Background="Transparent" BorderThickness="0" Padding="8,4"
+                    AutomationProperties.Name="{x:Static local:Names.MarkDone}" CommandParameter="{Binding}"
+                    Command="{Binding DataContext.ToggleDoneCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <TextBlock x:Name="RowTitle" Grid.Column="1" Text="{Binding Title}" Margin="8,0" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+            <Button Grid.Column="2" Content="{x:Static local:Names.Rename}" Click="OnRename" Margin="0,0,8,0"
+                    Padding="12,4" />
+            <Button Grid.Column="3" Content="{x:Static local:Names.Delete}" Padding="12,4" CommandParameter="{Binding Id}"
+                    Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+          </Grid>
+          <DataTemplate.Triggers>
+            <!-- A done to-do: the circle filled, the title struck through and dimmed -->
+            <DataTrigger Binding="{Binding IsDone}" Value="True">
+              <Setter TargetName="Done" Property="Content" Value="&#xEC61;" />
+              <Setter TargetName="Done" Property="AutomationProperties.Name" Value="{x:Static local:Names.MarkNotDone}" />
+              <Setter TargetName="RowTitle" Property="TextDecorations" Value="Strikethrough" />
+              <Setter TargetName="RowTitle" Property="Opacity" Value="0.6" />
+            </DataTrigger>
+          </DataTemplate.Triggers>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <!-- A sync that cannot reach the server is a state, said quietly under the list, not a dialog -->
+    <TextBlock Grid.Row="3" Text="{x:Static local:Names.Offline}" TextWrapping="Wrap" Margin="0,12,0,0"
+               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+               Visibility="{Binding IsOffline, Converter={StaticResource VisibleWhenTrue}}" />
+  </Grid>
+</Window>

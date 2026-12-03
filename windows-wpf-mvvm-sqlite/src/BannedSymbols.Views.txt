@@ -1,0 +1,35 @@
+# What the windows (the Views project) may not call: the system's services that stand behind the domain's ports — the
+# clipboard, programs, the registry, the network, files and folders, the environment. That is the data layer's; the
+# windows ask a view model. What the system hands a window stays the window's: a drag's package, the file pickers'
+# answers, its own dispatcher timer. The build fails on any of it (RS0030, a warning, and warnings are errors). The
+# canonical copy lives in ArchitectureGuide/rules/windows.
+T:Windows.ApplicationModel.DataTransfer.Clipboard;The windows don't touch the clipboard — a view model does, through a port
+T:System.Diagnostics.Process;The windows start no program — a port in the data layer does
+T:Microsoft.Win32.Registry;The windows touch no registry — a port in the data layer does
+T:Microsoft.Win32.RegistryKey;The windows touch no registry — a port in the data layer does
+N:System.Net;The windows reach no network — a port in the data layer does
+T:System.IO.File;The windows touch no file — a port in the data layer does
+T:System.IO.Directory;The windows touch no folder — a port in the data layer does
+T:System.IO.FileInfo;The windows touch no file — a port in the data layer does
+T:System.IO.DirectoryInfo;The windows touch no folder — a port in the data layer does
+T:System.IO.FileStream;The windows touch no file — a port in the data layer does
+T:System.Environment;The windows read no environment — the composition root passes what they need
+T:System.Threading.Timer;A window's timer is its thread's (DispatcherQueueTimer); time the app keeps comes through a view model
+T:System.Timers.Timer;A window's timer is its thread's (DispatcherQueueTimer); time the app keeps comes through a view model
+P:System.DateTime.Now;The windows read no clock — a view model gives them the time
+P:System.DateTime.UtcNow;The windows read no clock — a view model gives them the time
+P:System.DateTimeOffset.Now;The windows read no clock — a view model gives them the time
+P:System.DateTimeOffset.UtcNow;The windows read no clock — a view model gives them the time
+P:System.DateTime.Today;The windows read no clock — a view model gives them the time
+P:System.TimeProvider.System;The windows read no clock — a view model gives them the time
+T:System.Diagnostics.Stopwatch;The windows time nothing themselves — a view model gives them the time, or what it measured
+P:System.Exception.Message;The windows show no sentence of the system's on their own — a failure comes as a reason from a view model, with what the system said as text it carries
+M:System.Exception.ToString;The windows show no sentence of the system's on their own — a failure comes as a reason from a view model, with what the system said as text it carries
+P:System.StringComparer.CurrentCulture;Ordering by the user's language decides what shows in what order — a view model's, with the text rules it was given
+P:System.StringComparer.CurrentCultureIgnoreCase;Ordering by the user's language decides what shows in what order — a view model's, with the text rules it was given
+F:System.StringComparison.CurrentCulture;Matching by the user's language decides what shows — a view model's, with the text rules it was given
+F:System.StringComparison.CurrentCultureIgnoreCase;Matching by the user's language decides what shows — a view model's, with the text rules it was given
+M:System.String.Compare(System.String,System.String);Compares in the current language — ordering is a view model's
+M:System.String.Compare(System.String,System.String,System.Boolean);Compares in the current language — ordering is a view model's
+M:System.String.CompareTo(System.String);Compares in the current language — ordering is a view model's
+M:System.String.CompareTo(System.Object);Compares in the current language — ordering is a view model's
