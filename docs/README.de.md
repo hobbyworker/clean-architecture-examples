@@ -4,7 +4,7 @@
 
 Dieselbe To-do-App, mit Clean Architecture auf neunzehn Stacks gebaut: drei Server und sechzehn Apps für iOS, macOS, Android und Windows. Jede App speichert ihre Liste in einer Datenbank auf dem Gerät, funktioniert offline und lässt sich mit jedem der Server synchronisieren, sodass am Ende alle Geräte dieselbe Liste haben. Die Stacks unterscheiden sich, das Verhalten, die Schichten und die Namen der Bausteine nicht.
 
-Eine Serie von Blogbeiträgen in 18 Sprachen geht die Beispiele Stack für Stack durch. Sie beginnt mit drei Beiträgen über Clean Architecture selbst: [ToDo: Clean Architecture (1) Structure and Terms](https://hobbyworker.me/de/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Alle Beiträge der Serie finden Sie in der [Kategorie Clean Architecture](https://hobbyworker.me/de/categories/clean-architecture/).
+Eine Serie von Blogbeiträgen in 18 Sprachen geht die Beispiele Stack für Stack durch. Sie beginnt mit drei Beiträgen über Clean Architecture selbst: [ToDo: Clean Architecture (1) Struktur und Begriffe](https://hobbyworker.me/de/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Alle Beiträge der Serie finden Sie in der [Kategorie Clean Architecture](https://hobbyworker.me/de/categories/clean-architecture/).
 
 ## Was die Beispiele zeigen
 

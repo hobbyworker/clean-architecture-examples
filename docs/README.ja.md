@@ -4,7 +4,7 @@
 
 同じ ToDo アプリを、クリーンアーキテクチャで 19 種類の技術スタックに実装しました。サーバーが 3 つ、iOS・macOS・Android・Windows 向けのアプリが 16 個です。各アプリは ToDo リストを端末内のデータベースに保存するのでオフラインでも使え、どのサーバーとも同期できるため、最終的にはすべての端末が同じリストになります。スタックは違っても、振る舞い、レイヤー、各部分の名前は変わりません。
 
-このサンプルを 1 スタックずつ解説するブログ記事のシリーズがあり、18 言語で読めます。シリーズはクリーンアーキテクチャそのものを扱う 3 本の記事から始まり、1 本目は [ToDo: Clean Architecture (1) Structure and Terms](https://hobbyworker.me/ja/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/) です。シリーズの記事はすべて [Clean Architecture カテゴリ](https://hobbyworker.me/ja/categories/clean-architecture/) にあります。
+このサンプルを 1 スタックずつ解説するブログ記事のシリーズがあり、18 言語で読めます。シリーズはクリーンアーキテクチャそのものを扱う 3 本の記事から始まり、1 本目は [ToDo: Clean Architecture (1) 構造と用語](https://hobbyworker.me/ja/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/) です。シリーズの記事はすべて [Clean Architecture カテゴリ](https://hobbyworker.me/ja/categories/clean-architecture/) にあります。
 
 ## サンプルが示すこと
 

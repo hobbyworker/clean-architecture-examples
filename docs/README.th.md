@@ -4,7 +4,7 @@
 
 แอป to-do ตัวเดียวกันที่สร้างตามแนวทาง Clean Architecture บน 19 สแต็ก ได้แก่ เซิร์ฟเวอร์ 3 ตัว และแอปอีก 16 ตัวสำหรับ iOS, macOS, Android และ Windows แต่ละแอปเก็บรายการไว้ในฐานข้อมูลบนอุปกรณ์ ใช้งานแบบออฟไลน์ได้ และซิงก์กับเซิร์ฟเวอร์ตัวไหนก็ได้ ทุกอุปกรณ์จึงมีรายการเดียวกันในที่สุด สแต็กต่างกันก็จริง แต่พฤติกรรม เลเยอร์ และชื่อของแต่ละส่วนเหมือนกันหมด
 
-มีซีรีส์บทความบล็อกใน 18 ภาษาที่พาไล่ดูตัวอย่างทีละสแต็ก โดยเริ่มจากบทความ 3 ตอนที่ว่าด้วยตัว Clean Architecture เอง ตอนแรกคือ [ToDo: Clean Architecture (1) Structure and Terms](https://hobbyworker.me/th/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/) บทความทุกตอนในซีรีส์อยู่ใน[หมวดหมู่ Clean Architecture](https://hobbyworker.me/th/categories/clean-architecture/)
+มีซีรีส์บทความบล็อกใน 18 ภาษาที่พาไล่ดูตัวอย่างทีละสแต็ก โดยเริ่มจากบทความ 3 ตอนที่ว่าด้วยตัว Clean Architecture เอง ตอนแรกคือ [ToDo: Clean Architecture (1) โครงสร้างและศัพท์](https://hobbyworker.me/th/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/) บทความทุกตอนในซีรีส์อยู่ใน[หมวดหมู่ Clean Architecture](https://hobbyworker.me/th/categories/clean-architecture/)
 
 ## สิ่งที่ตัวอย่างแสดงให้เห็น
 
