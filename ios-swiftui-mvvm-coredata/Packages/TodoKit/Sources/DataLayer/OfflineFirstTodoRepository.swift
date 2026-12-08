@@ -43,7 +43,7 @@ public actor OfflineFirstTodoRepository: TodoRepository {
     }
 
     private func pushThenPull() async throws {
-        // More than one push may carry go in several. Each push clears its own marks, so a failure part way
+        // What one push cannot carry goes out in several. Each push clears its own marks, so a failure part way
         // loses nothing: the next sync sends only what is still pending.
         let pending = try await local.pending()
         for start in stride(from: 0, to: pending.count, by: Self.pushLimit) {

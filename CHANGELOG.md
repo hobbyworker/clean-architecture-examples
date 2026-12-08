@@ -2,6 +2,11 @@
 
 Releases are tagged by date as `YEAR.MONTH.N` (see the [README](README.md#versions)).
 
+## 2026.12.1 — 2026-12-09
+
+- iOS, macOS and Windows apps (twelve): reworded a garbled comment in `OfflineFirstTodoRepository`. It now reads "What one push cannot carry goes out in several." No code changed.
+- README translations: the link to the first blog post shows that post's title in each language.
+
 ## 2026.12.0 — 2026-12-04
 
 The first release.

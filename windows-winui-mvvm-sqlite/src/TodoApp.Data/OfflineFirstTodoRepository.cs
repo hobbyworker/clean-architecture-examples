@@ -45,7 +45,7 @@ public sealed class OfflineFirstTodoRepository(ITodoLocalDataSource local, ITodo
 
     private async Task PushThenPullAsync()
     {
-        // More than one push may carry go in several. Each push clears its own marks, so a failure part way loses
+        // What one push cannot carry goes out in several. Each push clears its own marks, so a failure part way loses
         // nothing: the next sync sends only what is still pending.
         var pending = await local.PendingAsync();
         foreach (var batch in pending.Chunk(PushLimit))
