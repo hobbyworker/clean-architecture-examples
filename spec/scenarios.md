@@ -32,7 +32,7 @@ Each app runs these against a fake server in its tests. A device below is one in
 | A6 | Devices A and B rename the same to-do while offline; A syncs, then B syncs, then A syncs | Both show B's title (the server received it last) |
 | A7 | A pull brings a change to a to-do that is pending locally | The local change stays; the next push sends it and it wins |
 | A8 | A sync fails while pulling, after its push went through | Nothing is lost: the server has the pushed changes, the cursor stays where it was, and the next sync brings everything in |
-| A9 | The user changes a to-do while a sync is sending it | The new change stays pending and is sent by the next sync |
+| A9 | The user changes a to-do while a sync is sending it, even within the same millisecond as the change being sent | The new change stays pending and is sent by the next sync |
 | A10 | Close the app and open it again | The list and the pending marks are still there |
 | A11 | More to-dos are pending than one push may carry (500) | The sync sends them in several pushes of at most 500, and every one reaches the server |
 | A12 | Device A deletes a to-do and syncs; device B syncs | Device B no longer shows it, and the server keeps it as deleted |

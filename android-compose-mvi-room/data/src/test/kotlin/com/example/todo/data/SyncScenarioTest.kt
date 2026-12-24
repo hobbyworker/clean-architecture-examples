@@ -6,6 +6,7 @@ import com.example.todo.testing.TestClock
 import kotlinx.coroutines.test.runTest
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.time.Duration
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -146,6 +147,28 @@ class SyncScenarioTest {
 
         device.sync()
         assertEquals("Changed while sending", server.todo(todo.id)?.title)
+        assertTrue(device.local.pending().isEmpty())
+    }
+
+    @Test
+    fun a9AChangeInTheSameMillisecondStaysPendingToo() = runTest {
+        val device = Device(server, TestClock(step = Duration.ZERO))
+        val todo = device.add("Buy milk")
+
+        server.onNextPush { device.rename(todo.id, "Changed while sending") }
+        device.sync()
+        assertEquals(listOf("Changed while sending"), device.local.pending().map { it.title })
+
+        server.onNextPush { device.setDone(todo.id, isDone = true) }
+        device.sync()
+        assertEquals(listOf(true), device.local.pending().map { it.isDone })
+
+        server.onNextPush { device.delete(todo.id) }
+        device.sync()
+        assertEquals(listOf(true), device.local.pending().map { it.deleted })
+
+        device.sync()
+        assertEquals(true, server.todo(todo.id)?.deleted)
         assertTrue(device.local.pending().isEmpty())
     }
 

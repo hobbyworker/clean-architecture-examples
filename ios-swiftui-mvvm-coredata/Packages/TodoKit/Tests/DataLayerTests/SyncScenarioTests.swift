@@ -130,6 +130,27 @@ struct SyncScenarioTests {
         #expect(try await device.local.pending().isEmpty)
     }
 
+    @Test func a9AChangeInTheSameMillisecondStaysPendingToo() async throws {
+        let device = try Device(remote: server, clock: TestClock(step: 0))
+        let todo = try await device.add(title: "Buy milk")
+
+        await server.onNextPush { try? await device.rename(id: todo.id, title: "Changed while sending") }
+        try await device.sync()
+        #expect(try await device.local.pending().map(\.title) == ["Changed while sending"])
+
+        await server.onNextPush { try? await device.setDone(id: todo.id, isDone: true) }
+        try await device.sync()
+        #expect(try await device.local.pending().map(\.isDone) == [true])
+
+        await server.onNextPush { try? await device.delete(id: todo.id) }
+        try await device.sync()
+        #expect(try await device.local.pending().map(\.deleted) == [true])
+
+        try await device.sync()
+        #expect(await server.todo(id: todo.id)?.deleted == true)
+        #expect(try await device.local.pending().isEmpty)
+    }
+
     @Test func a10TheListAndPendingMarksSurviveARestart() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

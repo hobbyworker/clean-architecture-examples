@@ -47,9 +47,12 @@ internal interface TodoDao {
     @Query("SELECT * FROM todo WHERE pending = 1")
     suspend fun pending(): List<TodoEntity>
 
-    /** A to-do changed again while it was being sent has a later updatedAt, so it keeps its mark. */
-    @Query("UPDATE todo SET pending = 0 WHERE id = :id AND updatedAt = :updatedAt")
-    suspend fun clearPending(id: String, updatedAt: Long)
+    /** A to-do changed again while it was being sent no longer matches what was sent, so it keeps its mark. */
+    @Query(
+        "UPDATE todo SET pending = 0 WHERE id = :id AND title = :title AND isDone = :isDone " +
+            "AND updatedAt = :updatedAt AND deleted = :deleted",
+    )
+    suspend fun clearPending(id: String, title: String, isDone: Boolean, updatedAt: Long, deleted: Boolean)
 
     @Query("SELECT cursor FROM sync_state WHERE id = 0")
     suspend fun cursor(): Long?

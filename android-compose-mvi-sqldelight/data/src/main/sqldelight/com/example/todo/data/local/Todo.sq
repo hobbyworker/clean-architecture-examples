@@ -31,9 +31,10 @@ INSERT OR REPLACE INTO todoEntity VALUES ?;
 pending:
 SELECT * FROM todoEntity WHERE pending = 1;
 
--- A to-do changed again while it was being sent has a later updatedAt, so it keeps its mark.
+-- A to-do changed again while it was being sent no longer matches what was sent, so it keeps its mark.
 clearPending:
-UPDATE todoEntity SET pending = 0 WHERE id = :id AND updatedAt = :updatedAt;
+UPDATE todoEntity SET pending = 0
+WHERE id = :id AND title = :title AND isDone = :isDone AND updatedAt = :updatedAt AND deleted = :deleted;
 
 cursor:
 SELECT cursor FROM syncState WHERE id = 0;

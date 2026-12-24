@@ -76,7 +76,7 @@ Each sample enforces this with its build system (Swift packages, Gradle modules,
 - The screen reads only the local database and never waits for the server.
 - Every change the user makes is saved locally and marked pending.
 - `SyncTodos` does two steps:
-  1. **Push.** Send every pending to-do, whole, to `POST /todos/changes`, at most 500 in one request (the server's limit); more go in several requests. When the server accepts them, clear their pending marks, except for a to-do that changed again while it was being sent (its `updatedAt` no longer matches); that one stays pending.
+  1. **Push.** Send every pending to-do, whole, to `POST /todos/changes`, at most 500 in one request (the server's limit); more go in several requests. When the server accepts them, clear their pending marks, except for a to-do that changed again while it was being sent; that one stays pending. To tell, compare the whole to-do with what was sent, not only `updatedAt`: two changes can fall in the same millisecond, and a device's clock can go back.
   2. **Pull.** Fetch `GET /todos/changes?since=<cursor>`. Write each returned to-do into the local database, except a to-do that is pending locally: the local change will be sent next time and will win. Then store `latestRevision` as the new cursor.
 - **Conflicts: the change the server receives last wins**, as a whole to-do. The server gives each accepted change the next revision number, so "last" means the highest revision.
 - **When:** after every change, when the app opens or comes back to the front, and every 60 seconds while it is open. Only one sync runs at a time: asking for a sync while one is running joins it and gets its result. A change made meanwhile stays pending and goes with the next sync.

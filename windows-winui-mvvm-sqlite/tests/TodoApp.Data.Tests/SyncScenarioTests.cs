@@ -152,6 +152,29 @@ public sealed class SyncScenarioTests
     }
 
     [Fact]
+    public async Task A9AChangeInTheSameMillisecondStaysPendingToo()
+    {
+        using var device = new Device(server, new TestClock { Step = TimeSpan.Zero });
+        var todo = await device.AddAsync("Buy milk");
+
+        server.OnNextPush(() => device.RenameAsync(todo.Id, "Changed while sending"));
+        await device.SyncAsync();
+        Assert.Equal(new[] { "Changed while sending" }, Titles(await device.PendingAsync()));
+
+        server.OnNextPush(() => device.SetDoneAsync(todo.Id, true));
+        await device.SyncAsync();
+        Assert.True(Assert.Single(await device.PendingAsync()).IsDone);
+
+        server.OnNextPush(() => device.DeleteAsync(todo.Id));
+        await device.SyncAsync();
+        Assert.True(Assert.Single(await device.PendingAsync()).Deleted);
+
+        await device.SyncAsync();
+        Assert.True(server.Stored(todo.Id)?.Deleted);
+        Assert.Empty(await device.PendingAsync());
+    }
+
+    [Fact]
     public async Task ASyncCalledWhileOneRunsJoinsIt()
     {
         using var device = new Device(server, clock);

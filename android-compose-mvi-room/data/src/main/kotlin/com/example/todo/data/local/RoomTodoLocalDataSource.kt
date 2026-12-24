@@ -26,7 +26,9 @@ class RoomTodoLocalDataSource private constructor(private val database: TodoData
     override suspend fun pending(): List<Todo> = dao.pending().map(TodoMapper::toTodo)
 
     override suspend fun clearPending(sent: List<Todo>) = database.withWriteTransaction {
-        for (todo in sent) dao.clearPending(todo.id.toString(), todo.updatedAt.toEpochMilli())
+        for (todo in sent) {
+            dao.clearPending(todo.id.toString(), todo.title, todo.isDone, todo.updatedAt.toEpochMilli(), todo.deleted)
+        }
     }
 
     override suspend fun cursor(): Long = dao.cursor() ?: 0

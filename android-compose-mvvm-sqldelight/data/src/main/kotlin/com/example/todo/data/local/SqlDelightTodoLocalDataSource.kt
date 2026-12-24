@@ -42,7 +42,15 @@ class SqlDelightTodoLocalDataSource internal constructor(
 
     override suspend fun clearPending(sent: List<Todo>) = withContext(dispatcher) {
         queries.transaction {
-            for (todo in sent) queries.clearPending(id = todo.id.toString(), updatedAt = todo.updatedAt.toEpochMilli())
+            for (todo in sent) {
+                queries.clearPending(
+                    id = todo.id.toString(),
+                    title = todo.title,
+                    isDone = todo.isDone,
+                    updatedAt = todo.updatedAt.toEpochMilli(),
+                    deleted = todo.deleted,
+                )
+            }
         }
     }
 

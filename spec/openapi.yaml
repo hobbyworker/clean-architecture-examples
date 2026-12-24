@@ -109,16 +109,31 @@ components:
           type: boolean
       additionalProperties: false
     Todo:
+      type: object
       description: A to-do as the server stores and returns it.
-      allOf:
-        - $ref: '#/components/schemas/TodoChange'
-        - type: object
-          required: [revision]
-          properties:
-            revision:
-              type: integer
-              minimum: 1
-              description: Given by the server; higher means received later.
+      required: [id, title, isDone, updatedAt, deleted, revision]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: In lowercase.
+        title:
+          type: string
+          description: Without leading or trailing whitespace.
+        isDone:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC with a Z, to the millisecond.
+        deleted:
+          type: boolean
+        revision:
+          type: integer
+          format: int64
+          minimum: 1
+          description: Given by the server; higher means received later.
+      additionalProperties: false
     Push:
       type: object
       required: [changes]
