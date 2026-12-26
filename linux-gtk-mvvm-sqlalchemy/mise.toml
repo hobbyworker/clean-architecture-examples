@@ -1,0 +1,29 @@
+[tools]
+uv = "0.13"
+
+# The system's Python, not one of mise's: PyGObject, which binds GTK, is installed there.
+[env]
+UV_PYTHON = "/usr/bin/python3"
+
+[tasks.setup]
+description = "Make .venv on the system's Python, with its PyGObject in reach"
+run = ["uv venv -q --system-site-packages --allow-existing", "uv sync -q"]
+
+[tasks.start]
+description = "Run the app (server: TODO_SERVER_URL, or http://127.0.0.1:8000)"
+depends = ["setup"]
+run = "uv run todo-gtk-sqlalchemy"
+
+[tasks.test]
+description = "Run the tests: the title rule, the app scenarios A1–A12, the HTTP side and the screen state"
+depends = ["setup"]
+run = "uv run pytest -q"
+
+[tasks.layers]
+description = "Check the dependency rule between the layers (import-linter)"
+depends = ["setup"]
+run = "uv run lint-imports"
+
+[tasks.ci]
+description = "Run the CI checks"
+run = [{ task = "test" }, { task = "layers" }]
