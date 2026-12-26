@@ -2,6 +2,10 @@
 
 Releases are tagged by date as `YEAR.MONTH.N` (see the [README](README.md#versions)).
 
+## Unreleased
+
+- Four Linux apps, in Python: GTK 4 and Qt 6 (MVVM), each on SQLite with SQL and on SQLAlchemy.
+
 ## 2026.12.2 — 2026-12-24
 
 - Android apps (four): a to-do changed again while it was being sent, within the same millisecond as the change being sent, lost its pending mark, so the new change never reached the server. Clearing the mark now compares the whole to-do with what was sent, not only `updatedAt`, as the iOS, macOS and Windows apps already did.

@@ -2,16 +2,16 @@
 
 <p><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
-同一个待办事项应用，用整洁架构（Clean Architecture）在十九种技术栈上各实现了一遍：三个服务器，以及 iOS、macOS、Android 和 Windows 上的十六个应用。每个应用都把列表保存在设备本地的数据库里，离线也能使用，并且能与其中任意一个服务器同步，因此所有设备最终都会拥有相同的列表。技术栈各不相同，但行为、分层和各部分的名称都一样。
+同一个待办事项应用，用整洁架构（Clean Architecture）在二十三种技术栈上各实现了一遍：三个服务器，以及 iOS、macOS、Android、Windows 和 Linux 上的二十个应用。每个应用都把列表保存在设备本地的数据库里，离线也能使用，并且能与其中任意一个服务器同步，因此所有设备最终都会拥有相同的列表。技术栈各不相同，但行为、分层和各部分的名称都一样。
 
 配套的博客系列文章有 18 种语言版本，按技术栈逐一讲解这些示例。系列从三篇讲解整洁架构本身的文章开始，第一篇是 [ToDo: Clean Architecture (1) 结构与术语](https://hobbyworker.me/zh-hans/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)。该系列的全部文章都在 [Clean Architecture 分类](https://hobbyworker.me/zh-hans/categories/clean-architecture/)中。
 
 ## 示例展示了什么
 
-- **由构建来保证的依赖规则。** 每个示例都把 Domain、Data 和 Presentation 放在各自独立的模块或项目中，服务器则用工具来检查。违反规则的代码无法通过构建。
+- **由构建来保证的依赖规则。** 每个示例都把 Domain、Data 和 Presentation 放在各自独立的模块或项目中，服务器和 Linux 应用则用工具来检查。违反规则的代码无法通过构建。
 - **离线优先的数据层。** 界面只读取设备上的数据库。修改先保存在那里，并标记为待同步（pending）；同步时把待同步的修改推送（push）到服务器，再拉取（pull）其他设备所做的修改。以服务器最后收到的修改为准。
 - **处处相同的角色。** `TodoRepository`、`OfflineFirstTodoRepository`、`TodoMapper`、`AppContainer` 等，在 Swift、Kotlin、C#、Python、TypeScript 和 Java 中名称相同，职责也相同。
-- **一次只换一个选择。** 两个只在一个选择上不同的示例（MVVM 还是 MV、Core Data 还是 SwiftData、Room 还是 SQLDelight、WinUI 3 还是 WPF），能让人看清这个选择改变了什么、哪些保持不变。
+- **一次只换一个选择。** 两个只在一个选择上不同的示例（MVVM 还是 MV、Core Data 还是 SwiftData、Room 还是 SQLDelight、WinUI 3 还是 WPF、GTK 还是 Qt），能让人看清这个选择改变了什么、哪些保持不变。
 
 ## 分层
 
@@ -55,6 +55,10 @@ App ---------> Presentation ---------> Domain
 | [`windows-winui-mvvm-sqlite`](../windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite（手写 SQL） |
 | [`windows-wpf-mvvm-efcore`](../windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core（基于 SQLite） |
 | [`windows-wpf-mvvm-sqlite`](../windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite（手写 SQL） |
+| [`linux-gtk-mvvm-sqlite`](../linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite（手写 SQL） |
+| [`linux-gtk-mvvm-sqlalchemy`](../linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy（基于 SQLite） |
+| [`linux-qt-mvvm-sqlite`](../linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite（手写 SQL） |
+| [`linux-qt-mvvm-sqlalchemy`](../linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy（基于 SQLite） |
 
 每个文件夹都能独立构建，也都有自己的 README，介绍该技术栈中的各个角色、值得注意之处、运行方法和测试。代码在各文件夹之间是有意重复的，这样只读一个文件夹就够了。
 
@@ -69,7 +73,7 @@ App ---------> Presentation ---------> Domain
    ```
 
    TypeScript 和 Java 服务器的启动方式相同，提供的 API 也相同。
-2. 运行一个应用。具体方法见该应用文件夹中的 README：iOS 和 macOS 用 Xcode，Android 用 Android Studio 或 Gradle，Windows 上用 .NET 10 SDK。
+2. 运行一个应用。具体方法见该应用文件夹中的 README：iOS 和 macOS 用 Xcode，Android 用 Android Studio 或 Gradle，Windows 上用 .NET 10 SDK，Linux 上用 mise。
 3. 让两个应用连接同一个服务器运行，例如 iOS 模拟器和 Android 模拟器，观察在一边做的修改如何同步到另一边。
 
 ## 规范与测试

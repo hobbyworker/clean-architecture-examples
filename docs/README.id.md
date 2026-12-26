@@ -2,16 +2,16 @@
 
 <p><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
-Aplikasi to-do yang sama, dibuat dengan Clean Architecture dalam sembilan belas stack: tiga server dan enam belas aplikasi untuk iOS, macOS, Android, dan Windows. Setiap aplikasi menyimpan daftarnya di database pada perangkat, tetap bisa dipakai saat offline, dan bisa disinkronkan dengan server mana pun, sehingga pada akhirnya semua perangkat punya daftar yang sama. Stack-nya berbeda-beda; perilaku, layer, dan nama komponennya tetap sama.
+Aplikasi to-do yang sama, dibuat dengan Clean Architecture dalam dua puluh tiga stack: tiga server dan dua puluh aplikasi untuk iOS, macOS, Android, Windows, dan Linux. Setiap aplikasi menyimpan daftarnya di database pada perangkat, tetap bisa dipakai saat offline, dan bisa disinkronkan dengan server mana pun, sehingga pada akhirnya semua perangkat punya daftar yang sama. Stack-nya berbeda-beda; perilaku, layer, dan nama komponennya tetap sama.
 
 Serangkaian artikel blog dalam 18 bahasa membahas contoh-contoh ini satu per satu, per stack. Seri ini dibuka dengan tiga artikel tentang Clean Architecture itu sendiri: [ToDo: Clean Architecture (1) Struktur dan Istilah](https://hobbyworker.me/id/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Semua artikel dalam seri ini ada di [kategori Clean Architecture](https://hobbyworker.me/id/categories/clean-architecture/).
 
 ## Apa yang ditunjukkan contoh ini
 
-- **Aturan dependensi dijaga oleh build.** Setiap contoh memisahkan Domain, Data, dan Presentation ke dalam modul atau proyek tersendiri, atau, khusus untuk server, memeriksa pemisahan itu dengan sebuah alat. Kode yang melanggar aturan ini gagal di-build.
+- **Aturan dependensi dijaga oleh build.** Setiap contoh memisahkan Domain, Data, dan Presentation ke dalam modul atau proyek tersendiri, atau, khusus untuk server dan aplikasi Linux, memeriksa pemisahan itu dengan sebuah alat. Kode yang melanggar aturan ini gagal di-build.
 - **Layer data yang offline-first.** Layar hanya membaca database di perangkat. Perubahan disimpan di sana dan ditandai sebagai pending; sinkronisasi mengirim perubahan yang pending ke server dan mengambil perubahan dari perangkat lain. Yang menang adalah perubahan yang paling akhir diterima server.
 - **Peran yang sama di mana pun.** `TodoRepository`, `OfflineFirstTodoRepository`, `TodoMapper`, `AppContainer`, dan lainnya punya nama dan tanggung jawab yang sama di Swift, Kotlin, C#, Python, TypeScript, dan Java.
-- **Hanya satu pilihan yang berbeda.** Dua contoh yang hanya berbeda pada satu pilihan (MVVM atau MV, Core Data atau SwiftData, Room atau SQLDelight, WinUI 3 atau WPF) memperlihatkan apa yang diubah oleh pilihan itu dan apa yang tetap sama.
+- **Hanya satu pilihan yang berbeda.** Dua contoh yang hanya berbeda pada satu pilihan (MVVM atau MV, Core Data atau SwiftData, Room atau SQLDelight, WinUI 3 atau WPF, GTK atau Qt) memperlihatkan apa yang diubah oleh pilihan itu dan apa yang tetap sama.
 
 ## Layer
 
@@ -55,6 +55,10 @@ Server mengikuti gagasan yang sama: to-do, aturan judul, use case `AcceptChanges
 | [`windows-winui-mvvm-sqlite`](../windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite dengan SQL mentah |
 | [`windows-wpf-mvvm-efcore`](../windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core dengan SQLite |
 | [`windows-wpf-mvvm-sqlite`](../windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite dengan SQL mentah |
+| [`linux-gtk-mvvm-sqlite`](../linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite dengan SQL mentah |
+| [`linux-gtk-mvvm-sqlalchemy`](../linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy dengan SQLite |
+| [`linux-qt-mvvm-sqlite`](../linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite dengan SQL mentah |
+| [`linux-qt-mvvm-sqlalchemy`](../linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy dengan SQLite |
 
 Setiap folder bisa di-build sendiri dan punya README sendiri: peran-peran di stack tersebut, hal yang patut diperhatikan, cara menjalankannya, dan tesnya. Kode sengaja diulang di setiap folder supaya cukup membaca satu folder saja.
 
@@ -69,7 +73,7 @@ Setiap folder bisa di-build sendiri dan punya README sendiri: peran-peran di sta
    ```
 
    Server TypeScript dan Java dijalankan dengan cara yang sama dan menyediakan API yang sama.
-2. Jalankan sebuah aplikasi. Caranya ada di README folder aplikasi tersebut: Xcode untuk iOS dan macOS, Android Studio atau Gradle untuk Android, dan .NET 10 SDK di Windows.
+2. Jalankan sebuah aplikasi. Caranya ada di README folder aplikasi tersebut: Xcode untuk iOS dan macOS, Android Studio atau Gradle untuk Android, .NET 10 SDK di Windows, dan mise di Linux.
 3. Jalankan dua aplikasi yang terhubung ke server yang sama, misalnya di simulator iOS dan emulator Android, lalu lihat perubahan yang dibuat di satu aplikasi sampai ke aplikasi lainnya.
 
 ## Spesifikasi dan tes

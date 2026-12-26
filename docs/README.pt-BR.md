@@ -2,16 +2,16 @@
 
 <p><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <b>Português (Brasil)</b> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
-O mesmo app de tarefas, construído com Clean Architecture em dezenove stacks: três servidores e dezesseis apps para iOS, macOS, Android e Windows. Cada app guarda a lista em um banco de dados no próprio dispositivo, funciona offline e sincroniza com qualquer um dos servidores, então todos os dispositivos ficam com a mesma lista. As stacks mudam; o comportamento, as camadas e os nomes das partes, não.
+O mesmo app de tarefas, construído com Clean Architecture em vinte e três stacks: três servidores e vinte apps para iOS, macOS, Android, Windows e Linux. Cada app guarda a lista em um banco de dados no próprio dispositivo, funciona offline e sincroniza com qualquer um dos servidores, então todos os dispositivos ficam com a mesma lista. As stacks mudam; o comportamento, as camadas e os nomes das partes, não.
 
 Uma série de posts no blog, em 18 idiomas, percorre os exemplos uma stack por vez. Ela começa com três posts sobre a Clean Architecture em si: [ToDo: Clean Architecture (1) Estrutura e termos](https://hobbyworker.me/pt-br/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Todos os posts da série estão na [categoria Clean Architecture](https://hobbyworker.me/pt-br/categories/clean-architecture/).
 
 ## O que os exemplos mostram
 
-- **A regra de dependência, garantida pelo build.** Todos os exemplos colocam Domain, Data e Presentation em módulos ou projetos separados ou, nos servidores, verificam essa separação com uma ferramenta. Código que quebra a regra não compila.
+- **A regra de dependência, garantida pelo build.** Todos os exemplos colocam Domain, Data e Presentation em módulos ou projetos separados ou, nos servidores e nos apps para Linux, verificam essa separação com uma ferramenta. Código que quebra a regra não compila.
 - **Uma camada de dados offline-first.** A tela lê só o banco de dados do dispositivo. Uma alteração é salva ali e marcada como pendente; a sincronização envia as alterações pendentes para o servidor e traz o que os outros dispositivos mudaram. Vence a alteração que o servidor recebe por último.
 - **Os mesmos papéis em todo lugar.** `TodoRepository`, `OfflineFirstTodoRepository`, `TodoMapper`, `AppContainer` e os demais têm os mesmos nomes e as mesmas responsabilidades em Swift, Kotlin, C#, Python, TypeScript e Java.
-- **Uma escolha por vez.** Dois exemplos que diferem em uma única escolha (MVVM ou MV, Core Data ou SwiftData, Room ou SQLDelight, WinUI 3 ou WPF) mostram o que essa escolha muda e o que continua igual.
+- **Uma escolha por vez.** Dois exemplos que diferem em uma única escolha (MVVM ou MV, Core Data ou SwiftData, Room ou SQLDelight, WinUI 3 ou WPF, GTK ou Qt) mostram o que essa escolha muda e o que continua igual.
 
 ## Camadas
 
@@ -55,6 +55,10 @@ Os servidores seguem a mesma ideia: a tarefa, a regra do título, os casos de us
 | [`windows-winui-mvvm-sqlite`](../windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite com SQL puro |
 | [`windows-wpf-mvvm-efcore`](../windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core com SQLite |
 | [`windows-wpf-mvvm-sqlite`](../windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite com SQL puro |
+| [`linux-gtk-mvvm-sqlite`](../linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite com SQL puro |
+| [`linux-gtk-mvvm-sqlalchemy`](../linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy com SQLite |
+| [`linux-qt-mvvm-sqlite`](../linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite com SQL puro |
+| [`linux-qt-mvvm-sqlalchemy`](../linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy com SQLite |
 
 Cada pasta compila sozinha e tem seu próprio README: os papéis naquela stack, o que vale a pena notar nela, como rodar o exemplo e os testes. O código se repete entre as pastas de propósito, para que baste ler uma pasta.
 
@@ -69,7 +73,7 @@ Cada pasta compila sozinha e tem seu próprio README: os papéis naquela stack, 
    ```
 
    Os servidores em TypeScript e Java sobem do mesmo jeito e expõem a mesma API.
-2. Rode um app. O README da pasta dele explica como: Xcode para iOS e macOS, Android Studio ou Gradle para Android e o SDK do .NET 10 no Windows.
+2. Rode um app. O README da pasta dele explica como: Xcode para iOS e macOS, Android Studio ou Gradle para Android, o SDK do .NET 10 no Windows e o mise no Linux.
 3. Rode dois apps apontando para o mesmo servidor, por exemplo no simulador do iOS e no emulador do Android, e veja uma alteração feita em um chegar ao outro.
 
 ## Especificação e testes

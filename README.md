@@ -2,16 +2,16 @@
 
 <p><b>English</b> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.es-419.md">Español (Latinoamérica)</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/README.pt-PT.md">Português (Portugal)</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.th.md">ไทย</a> · <a href="docs/README.vi.md">Tiếng Việt</a> · <a href="docs/README.zh-Hans.md">简体中文</a> · <a href="docs/README.zh-Hant.md">繁體中文</a></p>
 
-The same to-do app, built with Clean Architecture on nineteen stacks: three servers, and sixteen apps for iOS, macOS, Android and Windows. Each app keeps its list in a database on the device, works offline, and syncs with any of the servers, so every device ends up with the same list. The stacks differ; the behavior, the layers and the names of the parts do not.
+The same to-do app, built with Clean Architecture on twenty-three stacks: three servers, and twenty apps for iOS, macOS, Android, Windows and Linux. Each app keeps its list in a database on the device, works offline, and syncs with any of the servers, so every device ends up with the same list. The stacks differ; the behavior, the layers and the names of the parts do not.
 
 A series of blog posts, in 18 languages, walks through the samples one stack at a time. It starts with three posts on Clean Architecture itself: [ToDo: Clean Architecture (1) Structure and Terms](https://hobbyworker.me/en/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Every post of the series is in the [Clean Architecture category](https://hobbyworker.me/en/categories/clean-architecture/).
 
 ## What the samples show
 
-- **The dependency rule, kept by the build.** Every sample puts Domain, Data and Presentation in separate modules or projects, or checks them with a tool on the servers. Code that breaks the rule does not build.
+- **The dependency rule, kept by the build.** Every sample puts Domain, Data and Presentation in separate modules or projects, or, on the servers and in the Linux apps, checks them with a tool. Code that breaks the rule does not build.
 - **An offline-first data layer.** The screen reads only the database on the device. A change is saved there and marked pending; a sync pushes the pending changes to the server and pulls what other devices changed. The change the server receives last wins.
 - **The same roles everywhere.** `TodoRepository`, `OfflineFirstTodoRepository`, `TodoMapper`, `AppContainer` and the rest have the same names and the same jobs in Swift, Kotlin, C#, Python, TypeScript and Java.
-- **One choice at a time.** Two samples that differ in one choice (MVVM or MV, Core Data or SwiftData, Room or SQLDelight, WinUI 3 or WPF) show what that choice changes and what stays the same.
+- **One choice at a time.** Two samples that differ in one choice (MVVM or MV, Core Data or SwiftData, Room or SQLDelight, WinUI 3 or WPF, GTK or Qt) show what that choice changes and what stays the same.
 
 ## Layers
 
@@ -55,6 +55,10 @@ The servers follow the same idea: the to-do, the title rule, the use cases `Acce
 | [`windows-winui-mvvm-sqlite`](windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite with plain SQL |
 | [`windows-wpf-mvvm-efcore`](windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core with SQLite |
 | [`windows-wpf-mvvm-sqlite`](windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite with plain SQL |
+| [`linux-gtk-mvvm-sqlite`](linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite with plain SQL |
+| [`linux-gtk-mvvm-sqlalchemy`](linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy with SQLite |
+| [`linux-qt-mvvm-sqlite`](linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite with plain SQL |
+| [`linux-qt-mvvm-sqlalchemy`](linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy with SQLite |
 
 Each folder builds on its own and has its own README: the roles in that stack, what is worth noticing in it, how to run it, and its tests. Code repeats across folders on purpose, so that one folder is enough to read.
 
@@ -69,7 +73,7 @@ Each folder builds on its own and has its own README: the roles in that stack, w
    ```
 
    The TypeScript and Java servers start the same way and answer the same API.
-2. Run an app. Its folder's README says how: Xcode for iOS and macOS, Android Studio or Gradle for Android, the .NET 10 SDK on Windows.
+2. Run an app. Its folder's README says how: Xcode for iOS and macOS, Android Studio or Gradle for Android, the .NET 10 SDK on Windows, mise on Linux.
 3. Run two apps against the same server, for example the iOS simulator and the Android emulator, and watch a change made on one reach the other.
 
 ## Spec and tests

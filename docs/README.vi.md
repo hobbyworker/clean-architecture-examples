@@ -2,16 +2,16 @@
 
 <p><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
-Cùng một ứng dụng to-do, được xây dựng theo Clean Architecture trên 19 stack công nghệ: ba máy chủ và 16 ứng dụng cho iOS, macOS, Android và Windows. Mỗi ứng dụng lưu danh sách trong cơ sở dữ liệu ngay trên thiết bị, vẫn chạy được khi offline và đồng bộ được với bất kỳ máy chủ nào, nhờ vậy cuối cùng mọi thiết bị đều có cùng một danh sách. Stack thì khác nhau, nhưng hành vi, các tầng và tên gọi của các thành phần thì không.
+Cùng một ứng dụng to-do, được xây dựng theo Clean Architecture trên 23 stack công nghệ: ba máy chủ và 20 ứng dụng cho iOS, macOS, Android, Windows và Linux. Mỗi ứng dụng lưu danh sách trong cơ sở dữ liệu ngay trên thiết bị, vẫn chạy được khi offline và đồng bộ được với bất kỳ máy chủ nào, nhờ vậy cuối cùng mọi thiết bị đều có cùng một danh sách. Stack thì khác nhau, nhưng hành vi, các tầng và tên gọi của các thành phần thì không.
 
 Một series bài viết trên blog, viết bằng 18 ngôn ngữ, lần lượt giới thiệu các ví dụ theo từng stack. Series mở đầu bằng ba bài về chính Clean Architecture, bắt đầu từ [ToDo: Clean Architecture (1) Cấu Trúc và Thuật Ngữ](https://hobbyworker.me/vi/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Mọi bài trong series đều nằm trong [chuyên mục Clean Architecture](https://hobbyworker.me/vi/categories/clean-architecture/).
 
 ## Những gì các ví dụ thể hiện
 
-- **Quy tắc phụ thuộc được giữ vững nhờ build.** Mọi ví dụ đều đặt Domain, Data và Presentation vào các module hoặc project riêng biệt, còn ở các máy chủ thì được kiểm tra bằng công cụ. Code vi phạm quy tắc sẽ không build được.
+- **Quy tắc phụ thuộc được giữ vững nhờ build.** Mọi ví dụ đều đặt Domain, Data và Presentation vào các module hoặc project riêng biệt, còn ở các máy chủ và ứng dụng Linux thì được kiểm tra bằng công cụ. Code vi phạm quy tắc sẽ không build được.
 - **Tầng dữ liệu offline-first.** Màn hình chỉ đọc cơ sở dữ liệu trên thiết bị. Mỗi thay đổi được lưu vào đó và đánh dấu là đang chờ (pending); khi đồng bộ, các thay đổi đang chờ được đẩy (push) lên máy chủ, còn những gì thiết bị khác đã thay đổi được kéo (pull) về. Thay đổi nào máy chủ nhận sau cùng thì thắng.
 - **Cùng vai trò ở mọi nơi.** `TodoRepository`, `OfflineFirstTodoRepository`, `TodoMapper`, `AppContainer` và các thành phần còn lại có cùng tên và cùng nhiệm vụ trong Swift, Kotlin, C#, Python, TypeScript và Java.
-- **Mỗi lần chỉ khác một lựa chọn.** Hai ví dụ chỉ khác nhau ở một lựa chọn (MVVM hay MV, Core Data hay SwiftData, Room hay SQLDelight, WinUI 3 hay WPF) cho thấy lựa chọn đó thay đổi những gì và những gì vẫn giữ nguyên.
+- **Mỗi lần chỉ khác một lựa chọn.** Hai ví dụ chỉ khác nhau ở một lựa chọn (MVVM hay MV, Core Data hay SwiftData, Room hay SQLDelight, WinUI 3 hay WPF, GTK hay Qt) cho thấy lựa chọn đó thay đổi những gì và những gì vẫn giữ nguyên.
 
 ## Các tầng
 
@@ -55,6 +55,10 @@ Các máy chủ cũng theo cùng ý tưởng: to-do, quy tắc tiêu đề, các
 | [`windows-winui-mvvm-sqlite`](../windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite với SQL thuần |
 | [`windows-wpf-mvvm-efcore`](../windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core với SQLite |
 | [`windows-wpf-mvvm-sqlite`](../windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite với SQL thuần |
+| [`linux-gtk-mvvm-sqlite`](../linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite với SQL thuần |
+| [`linux-gtk-mvvm-sqlalchemy`](../linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy với SQLite |
+| [`linux-qt-mvvm-sqlite`](../linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite với SQL thuần |
+| [`linux-qt-mvvm-sqlalchemy`](../linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy với SQLite |
 
 Mỗi thư mục build độc lập và có README riêng, trình bày các vai trò trong stack đó, những điểm đáng chú ý, cách chạy và các bài test. Code được cố ý lặp lại giữa các thư mục để chỉ cần đọc một thư mục là đủ.
 
@@ -69,7 +73,7 @@ Mỗi thư mục build độc lập và có README riêng, trình bày các vai 
    ```
 
    Máy chủ TypeScript và Java cũng khởi động theo cách tương tự và cung cấp cùng một API.
-2. Chạy một ứng dụng. README trong thư mục của ứng dụng đó có hướng dẫn cách chạy: Xcode cho iOS và macOS, Android Studio hoặc Gradle cho Android, .NET 10 SDK trên Windows.
+2. Chạy một ứng dụng. README trong thư mục của ứng dụng đó có hướng dẫn cách chạy: Xcode cho iOS và macOS, Android Studio hoặc Gradle cho Android, .NET 10 SDK trên Windows, mise trên Linux.
 3. Chạy hai ứng dụng với cùng một máy chủ, chẳng hạn iOS Simulator và Android Emulator, rồi xem thay đổi trên ứng dụng này đến được ứng dụng kia.
 
 ## Đặc tả và kiểm thử

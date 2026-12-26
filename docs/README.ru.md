@@ -2,16 +2,16 @@
 
 <p><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <b>Русский</b> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
-Одно и то же приложение со списком задач, построенное по Clean Architecture на девятнадцати стеках: три сервера и шестнадцать приложений для iOS, macOS, Android и Windows. Каждое приложение хранит свой список в базе данных на устройстве, работает офлайн и синхронизируется с любым из серверов, так что в итоге на всех устройствах оказывается один и тот же список. Стеки разные, а поведение, слои и названия компонентов — одни и те же.
+Одно и то же приложение со списком задач, построенное по Clean Architecture на двадцати трёх стеках: три сервера и двадцать приложений для iOS, macOS, Android, Windows и Linux. Каждое приложение хранит свой список в базе данных на устройстве, работает офлайн и синхронизируется с любым из серверов, так что в итоге на всех устройствах оказывается один и тот же список. Стеки разные, а поведение, слои и названия компонентов — одни и те же.
 
 Серия статей в блоге на 18 языках разбирает примеры стек за стеком. Она начинается с трёх статей о самой Clean Architecture: [ToDo: Clean Architecture (1) Структура и термины](https://hobbyworker.me/ru/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Все статьи серии собраны в [категории Clean Architecture](https://hobbyworker.me/ru/categories/clean-architecture/).
 
 ## Что показывают примеры
 
-- **Правило зависимостей проверяет сборка.** Каждый пример разносит Domain, Data и Presentation по отдельным модулям или проектам, а на серверах их проверяет специальный инструмент. Код, который нарушает правило, не соберётся.
+- **Правило зависимостей проверяет сборка.** Каждый пример разносит Domain, Data и Presentation по отдельным модулям или проектам, а на серверах и в приложениях для Linux их проверяет специальный инструмент. Код, который нарушает правило, не соберётся.
 - **Слой данных по принципу offline-first.** Экран читает данные только из базы на устройстве. Изменение сохраняется в ней и помечается как ожидающее отправки; синхронизация отправляет такие изменения на сервер и забирает то, что изменили другие устройства. Побеждает изменение, которое сервер получил последним.
 - **Везде одни и те же роли.** `TodoRepository`, `OfflineFirstTodoRepository`, `TodoMapper`, `AppContainer` и остальные называются одинаково и отвечают за одно и то же в Swift, Kotlin, C#, Python, TypeScript и Java.
-- **Один выбор за раз.** Два примера, которые различаются одним выбором (MVVM или MV, Core Data или SwiftData, Room или SQLDelight, WinUI 3 или WPF), показывают, что этот выбор меняет, а что остаётся прежним.
+- **Один выбор за раз.** Два примера, которые различаются одним выбором (MVVM или MV, Core Data или SwiftData, Room или SQLDelight, WinUI 3 или WPF, GTK или Qt), показывают, что этот выбор меняет, а что остаётся прежним.
 
 ## Слои
 
@@ -55,6 +55,10 @@ App ---------> Presentation ---------> Domain
 | [`windows-winui-mvvm-sqlite`](../windows-winui-mvvm-sqlite) | Windows: WinUI 3 (MVVM) | SQLite с чистым SQL |
 | [`windows-wpf-mvvm-efcore`](../windows-wpf-mvvm-efcore) | Windows: WPF (MVVM) | EF Core с SQLite |
 | [`windows-wpf-mvvm-sqlite`](../windows-wpf-mvvm-sqlite) | Windows: WPF (MVVM) | SQLite с чистым SQL |
+| [`linux-gtk-mvvm-sqlite`](../linux-gtk-mvvm-sqlite) | Linux: Python, GTK 4 (MVVM) | SQLite с чистым SQL |
+| [`linux-gtk-mvvm-sqlalchemy`](../linux-gtk-mvvm-sqlalchemy) | Linux: Python, GTK 4 (MVVM) | SQLAlchemy с SQLite |
+| [`linux-qt-mvvm-sqlite`](../linux-qt-mvvm-sqlite) | Linux: Python, Qt 6 (MVVM) | SQLite с чистым SQL |
+| [`linux-qt-mvvm-sqlalchemy`](../linux-qt-mvvm-sqlalchemy) | Linux: Python, Qt 6 (MVVM) | SQLAlchemy с SQLite |
 
 Каждая папка собирается сама по себе и содержит свой README: роли в этом стеке, на что в нём стоит обратить внимание, как его запустить и какие у него тесты. Код намеренно повторяется из папки в папку, чтобы достаточно было прочитать одну.
 
@@ -69,7 +73,7 @@ App ---------> Presentation ---------> Domain
    ```
 
    Серверы на TypeScript и Java запускаются так же и реализуют тот же API.
-2. Запустите приложение. Как это сделать, написано в README его папки: Xcode для iOS и macOS, Android Studio или Gradle для Android, .NET 10 SDK в Windows.
+2. Запустите приложение. Как это сделать, написано в README его папки: Xcode для iOS и macOS, Android Studio или Gradle для Android, .NET 10 SDK в Windows, mise в Linux.
 3. Запустите два приложения, подключённые к одному серверу, например в симуляторе iOS и эмуляторе Android, и посмотрите, как изменение, сделанное в одном, доходит до другого.
 
 ## Спецификация и тесты
