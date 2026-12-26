@@ -2,7 +2,7 @@
 
 Releases are tagged by date as `YEAR.MONTH.N` (see the [README](README.md#versions)).
 
-## Unreleased
+## 2026.12.3 — 2026-12-26
 
 - Four Linux apps, in Python: GTK 4 and Qt 6 (MVVM), each on SQLite with SQL and on SQLAlchemy.
 
