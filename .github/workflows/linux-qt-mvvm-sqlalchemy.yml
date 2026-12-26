@@ -1,0 +1,45 @@
+name: linux-qt-mvvm-sqlalchemy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - linux-qt-mvvm-sqlalchemy/**
+      - server-python-fastapi/**
+      - .github/workflows/linux-qt-mvvm-sqlalchemy.yml
+  pull_request:
+    paths:
+      - linux-qt-mvvm-sqlalchemy/**
+      - server-python-fastapi/**
+      - .github/workflows/linux-qt-mvvm-sqlalchemy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: linux-qt-mvvm-sqlalchemy
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+        with:
+          version: 2026.10.11
+          cache_key_prefix: mise-v1-linux-qt-mvvm-sqlalchemy
+          working_directory: linux-qt-mvvm-sqlalchemy
+
+      - run: mise run ci
+
+      # The live test needs a real server: the FastAPI one, on an empty database.
+      - name: Against a real server
+        run: |
+          mise trust ../server-python-fastapi
+          (cd ../server-python-fastapi && mise install && TODO_DB="$RUNNER_TEMP/todo.db" PORT=8765 \
+            mise exec -- uv run todo-server >"$RUNNER_TEMP/server.log" 2>&1) &
+          # The first start makes the server's environment, so give it time.
+          for _ in $(seq 1 120); do curl -fs http://127.0.0.1:8765/health && break; sleep 0.5; done
+          TODO_SERVER_URL=http://127.0.0.1:8765 uv run pytest -q tests/test_live_server.py || { cat "$RUNNER_TEMP/server.log"; exit 1; }
