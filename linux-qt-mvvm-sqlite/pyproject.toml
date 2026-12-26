@@ -1,0 +1,66 @@
+[project]
+name = "todo-qt-sqlite"
+version = "0.1.0"
+description = "The to-do app of clean-architecture-examples for Linux, on Qt Quick and SQLite"
+requires-python = ">=3.14"
+# Qt with Qt Quick, without the rest of Qt; and asyncio on Qt's event loop.
+dependencies = ["pyside6-essentials>=6.12", "qasync>=0.29"]
+
+[project.scripts]
+todo-qt-sqlite = "todo_app.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "todo_app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.3",
+    "import-linter>=2.5",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+# The dependency rule, checked by `lint-imports` (mise run ci). The composition root may import everything; the window
+# knows only the presentation; the presentation and data layers know the domain but not each other.
+[tool.importlinter]
+root_packages = ["todo_app"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers: app > views > presentation | data > domain"
+type = "layers"
+layers = [
+    "todo_app.__main__",
+    "todo_app.container",
+    "todo_app.views",
+    "todo_app.presentation | todo_app.data",
+    "todo_app.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "The window knows only the presentation"
+type = "forbidden"
+source_modules = ["todo_app.views"]
+forbidden_modules = ["todo_app.data", "todo_app.domain"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "The domain imports no window, database or network"
+type = "forbidden"
+source_modules = ["todo_app.domain"]
+forbidden_modules = ["PySide6", "qasync", "sqlite3", "urllib", "http", "json", "asyncio"]
+
+[[tool.importlinter.contracts]]
+name = "The presentation imports no event loop, database or network"
+type = "forbidden"
+source_modules = ["todo_app.presentation"]
+forbidden_modules = ["qasync", "sqlite3", "urllib", "http", "json"]

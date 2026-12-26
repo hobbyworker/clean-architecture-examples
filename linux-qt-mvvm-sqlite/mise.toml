@@ -1,0 +1,25 @@
+[tools]
+python = "3.15"
+uv = "0.13"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[tasks.start]
+description = "Run the app (server: TODO_SERVER_URL, or http://127.0.0.1:8000)"
+run = "uv run todo-qt-sqlite"
+
+[tasks.test]
+description = "Run the tests: the title rule, the app scenarios A1–A12, the HTTP side and the screen state"
+run = "uv run pytest -q"
+
+[tasks.layers]
+description = "Check the dependency rule between the layers (import-linter)"
+run = "uv run lint-imports"
+
+[tasks.ci]
+description = "Run the CI checks"
+run = [{ task = "test" }, { task = "layers" }]
