@@ -4,7 +4,7 @@
 
 La misma app de tareas, construida con Clean Architecture en veintitrés stacks: tres servidores y veinte apps para iOS, macOS, Android, Windows y Linux. Cada app guarda su lista en una base de datos del propio dispositivo, funciona sin conexión y se sincroniza con cualquiera de los servidores, de modo que todos los dispositivos acaban teniendo la misma lista. Los stacks cambian; el comportamiento, las capas y los nombres de las piezas, no.
 
-Una serie de artículos del blog, en 18 idiomas, recorre los ejemplos stack a stack. Empieza con tres artículos sobre la propia Clean Architecture: [ToDo: Clean Architecture (1) Estructura y términos](https://hobbyworker.me/es/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Todos los artículos de la serie están en la [categoría Clean Architecture](https://hobbyworker.me/es/categories/clean-architecture/).
+Una serie de artículos del blog, en 22 idiomas, recorre los ejemplos stack a stack. Empieza con tres artículos sobre la propia Clean Architecture: [ToDo: Clean Architecture (1) Estructura y términos](https://hobbyworker.me/es/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Todos los artículos de la serie están en la [categoría Clean Architecture](https://hobbyworker.me/es/categories/clean-architecture/).
 
 ## Qué muestran los ejemplos
 

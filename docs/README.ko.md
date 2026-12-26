@@ -4,7 +4,7 @@
 
 같은 할 일 앱을 클린 아키텍처로 스물세 가지 스택에서 만들었습니다. 서버 세 개와 iOS·macOS·Android·Windows·Linux 앱 스무 개입니다. 각 앱은 목록을 기기 안의 데이터베이스에 저장해 오프라인에서도 동작하고, 어느 서버와도 동기화되므로 결국 모든 기기가 같은 목록을 갖게 됩니다. 스택은 서로 달라도 동작과 레이어, 각 부분의 이름은 같습니다.
 
-18개 언어로 쓴 블로그 글 시리즈에서 예제를 스택별로 하나씩 살펴봅니다. 시리즈는 클린 아키텍처 자체를 다루는 세 편으로 시작하며, 첫 편은 [ToDo: Clean Architecture (1) 구조와 용어](https://hobbyworker.me/ko/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)입니다. 시리즈의 글은 모두 [Clean Architecture 카테고리](https://hobbyworker.me/ko/categories/clean-architecture/)에 있습니다.
+22개 언어로 쓴 블로그 글 시리즈에서 예제를 스택별로 하나씩 살펴봅니다. 시리즈는 클린 아키텍처 자체를 다루는 세 편으로 시작하며, 첫 편은 [ToDo: Clean Architecture (1) 구조와 용어](https://hobbyworker.me/ko/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)입니다. 시리즈의 글은 모두 [Clean Architecture 카테고리](https://hobbyworker.me/ko/categories/clean-architecture/)에 있습니다.
 
 ## 예제가 보여 주는 것
 

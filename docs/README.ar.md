@@ -4,7 +4,7 @@
 
 تطبيق قائمة المهام نفسه مبنيٌّ وفق Clean Architecture على ثلاث وعشرين مجموعة تقنيات: ثلاثة خوادم، وعشرون تطبيقًا لأنظمة iOS وmacOS وAndroid وWindows وLinux. يحفظ كل تطبيق قائمته في قاعدة بيانات على الجهاز، ويعمل دون اتصال، ويتزامن مع أيٍّ من الخوادم، فتنتهي كل الأجهزة إلى القائمة نفسها. تختلف مجموعات التقنيات، أما السلوك والطبقات وأسماء الأجزاء فلا تختلف.
 
-تتناول سلسلة من مقالات المدونة بـ 18 لغة هذه الأمثلة، مجموعةً تلو الأخرى. وتبدأ بثلاثة مقالات عن Clean Architecture نفسها: [ToDo: Clean Architecture (1) البنية والمصطلحات](https://hobbyworker.me/ar/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). وتجد كل مقالات السلسلة في [تصنيف Clean Architecture](https://hobbyworker.me/ar/categories/clean-architecture/).
+تتناول سلسلة من مقالات المدونة بـ 22 لغة هذه الأمثلة، مجموعةً تلو الأخرى. وتبدأ بثلاثة مقالات عن Clean Architecture نفسها: [ToDo: Clean Architecture (1) البنية والمصطلحات](https://hobbyworker.me/ar/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). وتجد كل مقالات السلسلة في [تصنيف Clean Architecture](https://hobbyworker.me/ar/categories/clean-architecture/).
 
 ## ما تعرضه الأمثلة
 

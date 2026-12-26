@@ -4,7 +4,7 @@
 
 同一个待办事项应用，用整洁架构（Clean Architecture）在二十三种技术栈上各实现了一遍：三个服务器，以及 iOS、macOS、Android、Windows 和 Linux 上的二十个应用。每个应用都把列表保存在设备本地的数据库里，离线也能使用，并且能与其中任意一个服务器同步，因此所有设备最终都会拥有相同的列表。技术栈各不相同，但行为、分层和各部分的名称都一样。
 
-配套的博客系列文章有 18 种语言版本，按技术栈逐一讲解这些示例。系列从三篇讲解整洁架构本身的文章开始，第一篇是 [ToDo: Clean Architecture (1) 结构与术语](https://hobbyworker.me/zh-hans/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)。该系列的全部文章都在 [Clean Architecture 分类](https://hobbyworker.me/zh-hans/categories/clean-architecture/)中。
+配套的博客系列文章有 22 种语言版本，按技术栈逐一讲解这些示例。系列从三篇讲解整洁架构本身的文章开始，第一篇是 [ToDo: Clean Architecture (1) 结构与术语](https://hobbyworker.me/zh-hans/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)。该系列的全部文章都在 [Clean Architecture 分类](https://hobbyworker.me/zh-hans/categories/clean-architecture/)中。
 
 ## 示例展示了什么
 

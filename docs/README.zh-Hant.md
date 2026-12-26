@@ -4,7 +4,7 @@
 
 同一個待辦事項 App，以整潔架構（Clean Architecture）在二十三種技術堆疊上各實作一次：三個伺服器，以及 iOS、macOS、Android、Windows 和 Linux 上的二十個 App。每個 App 都把清單存在裝置上的資料庫裡，離線也能使用，並可與任何一個伺服器同步，所以所有裝置最後都會有相同的清單。技術堆疊各不相同，但行為、分層和各部分的名稱都一樣。
 
-搭配的部落格系列文章共有 18 種語言版本，一次介紹一個技術堆疊的範例。系列從三篇談整潔架構本身的文章開始，第一篇是 [ToDo: Clean Architecture (1) 結構與術語](https://hobbyworker.me/zh-hant/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)。系列的所有文章都在 [Clean Architecture 分類](https://hobbyworker.me/zh-hant/categories/clean-architecture/)中。
+搭配的部落格系列文章共有 22 種語言版本，一次介紹一個技術堆疊的範例。系列從三篇談整潔架構本身的文章開始，第一篇是 [ToDo: Clean Architecture (1) 結構與術語](https://hobbyworker.me/zh-hant/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/)。系列的所有文章都在 [Clean Architecture 分類](https://hobbyworker.me/zh-hant/categories/clean-architecture/)中。
 
 ## 範例展示了什麼
 

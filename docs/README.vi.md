@@ -4,7 +4,7 @@
 
 Cùng một ứng dụng to-do, được xây dựng theo Clean Architecture trên 23 stack công nghệ: ba máy chủ và 20 ứng dụng cho iOS, macOS, Android, Windows và Linux. Mỗi ứng dụng lưu danh sách trong cơ sở dữ liệu ngay trên thiết bị, vẫn chạy được khi offline và đồng bộ được với bất kỳ máy chủ nào, nhờ vậy cuối cùng mọi thiết bị đều có cùng một danh sách. Stack thì khác nhau, nhưng hành vi, các tầng và tên gọi của các thành phần thì không.
 
-Một series bài viết trên blog, viết bằng 18 ngôn ngữ, lần lượt giới thiệu các ví dụ theo từng stack. Series mở đầu bằng ba bài về chính Clean Architecture, bắt đầu từ [ToDo: Clean Architecture (1) Cấu Trúc và Thuật Ngữ](https://hobbyworker.me/vi/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Mọi bài trong series đều nằm trong [chuyên mục Clean Architecture](https://hobbyworker.me/vi/categories/clean-architecture/).
+Một series bài viết trên blog, viết bằng 22 ngôn ngữ, lần lượt giới thiệu các ví dụ theo từng stack. Series mở đầu bằng ba bài về chính Clean Architecture, bắt đầu từ [ToDo: Clean Architecture (1) Cấu Trúc và Thuật Ngữ](https://hobbyworker.me/vi/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Mọi bài trong series đều nằm trong [chuyên mục Clean Architecture](https://hobbyworker.me/vi/categories/clean-architecture/).
 
 ## Những gì các ví dụ thể hiện
 

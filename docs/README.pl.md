@@ -4,7 +4,7 @@
 
 Ta sama aplikacja z listą zadań, zbudowana zgodnie z Clean Architecture na dwudziestu trzech stosach technologicznych: trzy serwery i dwadzieścia aplikacji na iOS, macOS, Androida, Windows i Linuksa. Każda aplikacja trzyma swoją listę w bazie danych na urządzeniu, działa offline i synchronizuje się z dowolnym z serwerów, więc w końcu każde urządzenie ma tę samą listę. Stosy technologiczne się różnią, ale zachowanie, warstwy i nazwy elementów pozostają te same.
 
-Seria wpisów na blogu, w 18 językach, omawia przykłady stos po stosie. Zaczyna się od trzech wpisów o samej Clean Architecture: [ToDo: Clean Architecture (1) Struktura i pojęcia](https://hobbyworker.me/pl/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Wszystkie wpisy z serii znajdziesz w [kategorii Clean Architecture](https://hobbyworker.me/pl/categories/clean-architecture/).
+Seria wpisów na blogu, w 22 językach, omawia przykłady stos po stosie. Zaczyna się od trzech wpisów o samej Clean Architecture: [ToDo: Clean Architecture (1) Struktura i pojęcia](https://hobbyworker.me/pl/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Wszystkie wpisy z serii znajdziesz w [kategorii Clean Architecture](https://hobbyworker.me/pl/categories/clean-architecture/).
 
 ## Co pokazują przykłady
 

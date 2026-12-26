@@ -4,7 +4,7 @@
 
 Aplikasi to-do yang sama, dibuat dengan Clean Architecture dalam dua puluh tiga stack: tiga server dan dua puluh aplikasi untuk iOS, macOS, Android, Windows, dan Linux. Setiap aplikasi menyimpan daftarnya di database pada perangkat, tetap bisa dipakai saat offline, dan bisa disinkronkan dengan server mana pun, sehingga pada akhirnya semua perangkat punya daftar yang sama. Stack-nya berbeda-beda; perilaku, layer, dan nama komponennya tetap sama.
 
-Serangkaian artikel blog dalam 18 bahasa membahas contoh-contoh ini satu per satu, per stack. Seri ini dibuka dengan tiga artikel tentang Clean Architecture itu sendiri: [ToDo: Clean Architecture (1) Struktur dan Istilah](https://hobbyworker.me/id/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Semua artikel dalam seri ini ada di [kategori Clean Architecture](https://hobbyworker.me/id/categories/clean-architecture/).
+Serangkaian artikel blog dalam 22 bahasa membahas contoh-contoh ini satu per satu, per stack. Seri ini dibuka dengan tiga artikel tentang Clean Architecture itu sendiri: [ToDo: Clean Architecture (1) Struktur dan Istilah](https://hobbyworker.me/id/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Semua artikel dalam seri ini ada di [kategori Clean Architecture](https://hobbyworker.me/id/categories/clean-architecture/).
 
 ## Apa yang ditunjukkan contoh ini
 

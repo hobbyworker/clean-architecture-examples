@@ -4,7 +4,7 @@
 
 Одно и то же приложение со списком задач, построенное по Clean Architecture на двадцати трёх стеках: три сервера и двадцать приложений для iOS, macOS, Android, Windows и Linux. Каждое приложение хранит свой список в базе данных на устройстве, работает офлайн и синхронизируется с любым из серверов, так что в итоге на всех устройствах оказывается один и тот же список. Стеки разные, а поведение, слои и названия компонентов — одни и те же.
 
-Серия статей в блоге на 18 языках разбирает примеры стек за стеком. Она начинается с трёх статей о самой Clean Architecture: [ToDo: Clean Architecture (1) Структура и термины](https://hobbyworker.me/ru/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Все статьи серии собраны в [категории Clean Architecture](https://hobbyworker.me/ru/categories/clean-architecture/).
+Серия статей в блоге на 22 языках разбирает примеры стек за стеком. Она начинается с трёх статей о самой Clean Architecture: [ToDo: Clean Architecture (1) Структура и термины](https://hobbyworker.me/ru/posts/2026-12-07-todo-clean-architecture-1-structure-and-terms/). Все статьи серии собраны в [категории Clean Architecture](https://hobbyworker.me/ru/categories/clean-architecture/).
 
 ## Что показывают примеры
 
