@@ -1,4 +1,5 @@
 import asyncio
+import traceback
 from collections.abc import Coroutine
 from pathlib import Path
 
@@ -55,7 +56,10 @@ class TodoListWindow(Adw.ApplicationWindow):
     def _start(self, work: Coroutine[object, object, None]) -> asyncio.Task[None]:
         """Runs the view model's work on the window's main loop. The app does not quit before the work is done, so a
         change made just before the window closes is still saved."""
-        return self.get_application().create_asyncio_task(work)
+        application = self.get_application()
+        task = application.create_asyncio_task(work)
+        task.add_done_callback(lambda task: _stop_if_failed(application, task))
+        return task
 
     def _on_active(self, *_: object) -> None:
         # Coming to the front is when the list may be behind the other devices.
@@ -116,6 +120,14 @@ class TodoListWindow(Adw.ApplicationWindow):
         dialog.add_response("ok", names.OK)
         dialog.connect("response", lambda *_: self._view_model.dismiss_problem())
         dialog.present(self)
+
+
+def _stop_if_failed(application: Adw.Application, task: asyncio.Task[None]) -> None:
+    """The view model handles every error the app knows. Any other, such as a database that fails, stops the app: going
+    on would hide it."""
+    if not task.cancelled() and (error := task.exception()):
+        traceback.print_exception(error)
+        application.quit()
 
 
 def _name(widget: Gtk.Accessible, name: str) -> None:

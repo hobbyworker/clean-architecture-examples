@@ -31,6 +31,7 @@ Things worth noticing in this stack:
 - **Records stay inside the data layer.** Every operation gets a session of its own, one operation at a time, on one thread of the database's own, since SQLite answers synchronously, and only `Todo` values leave. That matters more here than with plain rows: a `TodoRecord` belongs to its session. After a commit its values are read from the database again, and once the session has ended, reading them fails. `updated_at` is stored as Unix milliseconds, since SQLite has no date type; the mapper translates. The database has one version, so `create_all` makes it rather than migrations.
 - **The answers are checked by hand.** `dto_to_changes` matches the JSON against the shape and types of the API, so an answer with a missing field is a sync failure, not a to-do without a title.
 - **Closing the window does not lose the last change.** The window starts work with `create_asyncio_task`, and the application does not quit before that work is done.
+- **Only the spec's errors are caught.** The inner layers raise `TodoError` and catch nothing else; the remote data source turns every HTTP and JSON failure into `SyncFailed` before it leaves. A local database that fails is not one of them, so the app stops, as it does when it cannot open the database.
 - **Sync failures are a state, not an error.** When the server cannot be reached, the window says so quietly and the changes wait on the device; only problems with something the user did show a dialog.
 
 ## Run

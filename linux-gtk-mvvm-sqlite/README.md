@@ -31,6 +31,7 @@ Things worth noticing in this stack:
 - **The SQL is the data layer's own.** The tables and every query are in `SqliteTodoLocalDataSource`, on Python's `sqlite3`. Saving is an upsert that marks the to-do pending. A pull's upsert ends in `WHERE todos.pending = 0`, so a change not yet sent is never overwritten, and clearing a pending mark is an `UPDATE` that must match every field that was sent. One connection does the work, on one thread of its own, since SQLite answers synchronously.
 - **The answers are checked by hand.** `dto_to_changes` matches the JSON against the shape and types of the API, so an answer with a missing field is a sync failure, not a to-do without a title.
 - **Closing the window does not lose the last change.** The window starts work with `create_asyncio_task`, and the application does not quit before that work is done.
+- **Only the spec's errors are caught.** The inner layers raise `TodoError` and catch nothing else; the remote data source turns every HTTP and JSON failure into `SyncFailed` before it leaves. A local database that fails is not one of them, so the app stops, as it does when it cannot open the database.
 - **Sync failures are a state, not an error.** When the server cannot be reached, the window says so quietly and the changes wait on the device; only problems with something the user did show a dialog.
 
 ## Run
